@@ -8,13 +8,32 @@ import matplotlib
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 from .config import COHORTS, COHORT_SCALES, GENES
+from .plot_style import chinese_font_family
 from .tables import read
+
+
+GROUP_LABELS = {
+    'uninjured': '未损伤',
+    'sham': '假手术',
+    'MI_D3': '第 3 天',
+    'MI_D7': '第 7 天',
+    'MI_D14': '第 14 天',
+    'MI_D28': '第 28 天',
+}
+SCALE_LABELS = {
+    'SST-RMA log2 signal': 'SST-RMA 对数信号（以 2 为底）',
+    'log2(CPM+1)': 'log₂(CPM + 1)',
+}
+PATHWAY_LABELS = {
+    'NLRP3 inflammasome': 'NLRP3 炎性小体',
+    'Extracellular matrix organization': '细胞外基质组织',
+    'Collagen formation': '胶原形成',
+}
 
 
 def boxplot(cohort, x, meta, scale, tests, output):
@@ -23,7 +42,7 @@ def boxplot(cohort, x, meta, scale, tests, output):
     order = list(meta.Group.unique())
     for ax, gene in zip(axes.flat, GENES):
         groups = [x.loc[gene, meta.Group.eq(group)].to_numpy() for group in order]
-        ax.boxplot(groups, tick_labels=[group.replace('MI_', '') for group in order], showfliers=False)
+        ax.boxplot(groups, tick_labels=[GROUP_LABELS[group] for group in order], showfliers=False)
         for j, values in enumerate(groups, 1):
             ax.scatter(
                 j + np.linspace(-0.11, 0.11, len(values)),
@@ -33,29 +52,19 @@ def boxplot(cohort, x, meta, scale, tests, output):
                 zorder=3,
             )
         p = tests.loc[tests.Gene.eq(gene) & tests.Primary, 'P'].iat[0]
-        ax.set_title(f'{gene}   D7 P={p:.3g}', fontsize=10)
+        ax.set_title(f'{gene}   第 7 天 P = {p:.3g}', fontsize=10)
         ax.tick_params(axis='x', labelsize=8)
-    fig.suptitle(f'{cohort} | candidate expression by time')
-    fig.supylabel(scale)
+    fig.suptitle(f'{cohort} 候选基因在各采样时间的表达')
+    fig.supylabel(SCALE_LABELS[scale])
     fig.savefig(output / 'figures' / f'{cohort}_expression.png', dpi=200)
     plt.close(fig)
 
 
 def plot_expression_auc(scores_by_cohort, metrics, output):
     """用已保存的单基因预测分数画表达分布及对应 AUC。"""
-    available = {f.name for f in font_manager.fontManager.ttflist}
-    font = next(
-        (
-            name
-            for name in ('Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang SC', 'SimHei')
-            if name in available
-        ),
-        None,
-    )
     ink, blue, orange = '#192d3b', '#256080', '#b5543a'
     auc = metrics.set_index(['Cohort', 'Score']).AUROC
     style = {
-        'font.family': ['DejaVu Sans', font] if font else ['DejaVu Sans'],
         'text.color': ink,
         'axes.labelcolor': ink,
         'xtick.color': ink,
@@ -67,9 +76,7 @@ def plot_expression_auc(scores_by_cohort, metrics, output):
             3, 3, left=0.055, right=0.98, top=0.90, bottom=0.085, wspace=0.31, hspace=0.32
         )
         fig.suptitle(
-            '九个候选基因的外部表达验证'
-            if font
-            else 'External expression validation of nine candidates',
+            '九个候选基因的外部表达验证',
             y=0.971,
             fontsize=24,
             fontweight='bold',
@@ -95,9 +102,7 @@ def plot_expression_auc(scores_by_cohort, metrics, output):
                 groups = [score.loc[score.Label.eq(label), gene].to_numpy() for label in (0, 1)]
                 boxes = ax.boxplot(
                     groups,
-                    tick_labels=['未损伤' if control == 'uninjured' else 'Sham', 'D7']
-                    if font
-                    else [control, 'D7'],
+                    tick_labels=[GROUP_LABELS[control], GROUP_LABELS['MI_D7']],
                     showfliers=False,
                     showmeans=True,
                     meanline=True,
@@ -139,11 +144,7 @@ def plot_expression_auc(scores_by_cohort, metrics, output):
                     color=orange if gene == 'Cxadr' else ink,
                     bbox={'facecolor': 'white', 'edgecolor': 'none', 'pad': 1.4},
                 )
-        note = (
-            '散点为单份样本，深色横线为组均值。各队列纵轴独立（左：SST-RMA log₂ 信号，右：log₂(CPM+1)）。'
-            if font
-            else 'Dots show samples; dark lines show means. Scales: left SST-RMA log2, right log2(CPM+1).'
-        )
+        note = '散点为单份样本，深色横线为组均值。左图使用 SST-RMA 对数信号，右图使用 log₂(CPM + 1)。'
         fig.text(0.5, 0.025, note, ha='center', fontsize=10, color='#455b6b')
         fig.savefig(output / 'figures/bulk_roc.png', dpi=225)
         plt.close(fig)
@@ -151,34 +152,13 @@ def plot_expression_auc(scores_by_cohort, metrics, output):
 
 def plot_correlation_dots(tables, name, output):
     """并排呈现两个外部队列的 Spearman 相关系数和 BH 校正显著性。"""
-    available = {f.name for f in font_manager.fontManager.ttflist}
-    font = next(
-        (f for f in ('Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang SC', 'SimHei') if f in available),
-        None,
-    )
     ink, muted = '#172b3a', '#4a565f'
     cmap = LinearSegmentedColormap.from_list('correlation', ['#256080', '#f3f3f3', '#a6492e'])
     is_pathway = name == 'pathway_correlations'
     targets = tables[0].Target.drop_duplicates().tolist()
-    pathway_labels = {
-        'NLRP3 inflammasome': 'NLRP3 炎性小体' if font else 'NLRP3 inflammasome',
-        'Extracellular matrix organization': '细胞外基质组织'
-        if font
-        else 'Extracellular matrix\norganization',
-        'Collagen formation': '胶原形成' if font else 'Collagen formation',
-    }
-    labels = [pathway_labels.get(target, target) for target in targets]
+    labels = [PATHWAY_LABELS[target] for target in targets] if is_pathway else targets
     title = '候选基因与 ssGSEA 通路活性的相关性' if is_pathway else '候选基因与经典标志物的共表达'
-    if not font:
-        title = (
-            'Candidate genes and ssGSEA pathway activity'
-            if is_pathway
-            else 'Candidate gene and marker co-expression'
-        )
-    family = ['DejaVu Sans', font] if font else ['DejaVu Sans']
-    with plt.rc_context(
-        {'font.family': family, 'text.color': ink, 'xtick.color': ink, 'ytick.color': ink}
-    ):
+    with plt.rc_context({'text.color': ink, 'xtick.color': ink, 'ytick.color': ink}):
         fig, axes = plt.subplots(1, 2, figsize=(12, 6.6), sharey=True, facecolor='white')
         fig.subplots_adjust(left=0.125, right=0.96, bottom=0.19, top=0.80, wspace=0.18)
         fig.text(0.125, 0.94, title, fontsize=20, fontweight='bold')
@@ -221,7 +201,7 @@ def plot_correlation_dots(tables, name, output):
                         fontsize=9,
                     )
                 else:
-                    ax.text(j, i, 'NA', ha='center', va='center', fontsize=9, color=muted)
+                    ax.text(j, i, '缺失', ha='center', va='center', fontsize=9, color=muted)
             ax.set(xlim=(-0.5, len(targets) - 0.5), ylim=(len(GENES) - 0.33, -0.58))
             ax.set_xticks(range(len(targets)), labels)
             ax.set_yticks(range(len(GENES)), GENES, fontstyle='italic')
@@ -237,16 +217,14 @@ def plot_correlation_dots(tables, name, output):
         fig.text(
             0.51,
             0.138,
-            'Spearman ρ  |  圆点越大，相关越强'
-            if font
-            else 'Spearman ρ  |  Dot area increases with |ρ|',
+            'Spearman 相关系数 ρ，圆点越大，相关越强',
             fontsize=10,
             va='center',
         )
         fig.text(
             0.125,
             0.038,
-            '* BH q < 0.05，** BH q < 0.01' if font else '* BH q < 0.05, ** BH q < 0.01',
+            'BH 校正后 * q < 0.05，** q < 0.01',
             fontsize=10,
             color=muted,
         )
@@ -261,18 +239,21 @@ def run(preprocessing, output):
     # 可往返解析保留步骤 02 写出的浮点数，避免绘图重新计算统计量。
     tests = read(tables / 'bulk_expression_tests.tsv', float_precision='round_trip')
     metrics = read(tables / 'bulk_roc_metrics.tsv', float_precision='round_trip')
-    scores = {}
-    for cohort, _ in COHORTS:
-        expression = read(
-            tables / f'{cohort}_frozen_expression.tsv', index_col='Gene', float_precision='round_trip'
-        )
-        meta = read(preprocessing / cohort / 'tables/sample_inclusion.tsv', index_col='GSM')
-        cohort_tests = tests[tests.Cohort.eq(cohort)]
-        boxplot(cohort, expression, meta, COHORT_SCALES[cohort], cohort_tests, output)
-        scores[cohort] = read(tables / f'{cohort}_roc_scores.tsv', float_precision='round_trip')
-    plot_expression_auc(scores, metrics, output)
+    with plt.rc_context({'font.family': chinese_font_family()}):
+        scores = {}
+        for cohort, _ in COHORTS:
+            expression = read(
+                tables / f'{cohort}_frozen_expression.tsv',
+                index_col='Gene',
+                float_precision='round_trip',
+            )
+            meta = read(preprocessing / cohort / 'tables/sample_inclusion.tsv', index_col='GSM')
+            cohort_tests = tests[tests.Cohort.eq(cohort)]
+            boxplot(cohort, expression, meta, COHORT_SCALES[cohort], cohort_tests, output)
+            scores[cohort] = read(tables / f'{cohort}_roc_scores.tsv', float_precision='round_trip')
+        plot_expression_auc(scores, metrics, output)
 
-    for name in ('marker_correlations', 'pathway_correlations'):
-        rows = read(tables / f'{name}.tsv', float_precision='round_trip')
-        cohorts = [rows[rows.Cohort.eq(cohort)] for cohort, _ in COHORTS]
-        plot_correlation_dots(cohorts, name, output)
+        for name in ('marker_correlations', 'pathway_correlations'):
+            rows = read(tables / f'{name}.tsv', float_precision='round_trip')
+            cohorts = [rows[rows.Cohort.eq(cohort)] for cohort, _ in COHORTS]
+            plot_correlation_dots(cohorts, name, output)

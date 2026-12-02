@@ -23,11 +23,11 @@ from .plot_style import (
     UNION_GRAY,
     UNION_METHODS,
     UNION_RED,
-    WIDTH_MM,
+    configure_chinese_font,
     configure_intersection_style,
     configure_panel_style,
     configure_style,
-    panel_heading,
+    draw_correlation_key,
     save_panel_figure,
     union_axes,
     union_figure,
@@ -35,14 +35,13 @@ from .plot_style import (
 from ..bio_validation.marker_coexpression import draw_markers
 from ..bio_validation.ssgsea_pathway import draw_pathways
 from ..config import CORE_GENES, METHODS
-from ..methods.m05_efs_rank_agg import efs_ra_ranks
 
 
 def plot_union(ranking, overlap):
     """用 Wald 重叠统计和候选表生成并集效应图。"""
     d3, d7 = (ranking[f'D{day}通过差异筛选'] for day in (3, 7))
     shared = d3 & d7
-    fig = union_figure(6.0, 'Differential gene overlap and effect trajectories')
+    fig = union_figure(6.0, '差异基因的集合交叠与表达变化')
     grid = fig.add_gridspec(
         2,
         2,
@@ -58,8 +57,8 @@ def plot_union(ranking, overlap):
     bars = fig.add_subplot(grid[0, 0])
     matrix = fig.add_subplot(grid[1, 0], sharex=bars)
     scatter = fig.add_subplot(grid[:, 1])
-    bars.set_title('A   Wald and time-course LRT intersections', loc='left', fontweight='bold', pad=16)
-    scatter.set_title('B   D3 and D7 effects', loc='left', fontweight='bold', pad=16)
+    bars.set_title('A   Wald 检验与时序 LRT 的基因交集', loc='left', fontweight='bold', pad=16)
+    scatter.set_title('B   D3 和 D7 的表达变化幅度', loc='left', fontweight='bold', pad=16)
 
     exact = overlap.loc[overlap[SETS].any(axis=1)]
     colors = np.where(exact[SETS[:2]].all(axis=1), UNION_RED, UNION_GRAY)
@@ -79,7 +78,7 @@ def plot_union(ranking, overlap):
     bars.text(
         0.04,
         0.92,
-        f'D3 ∩ D7   {shared.sum():,} genes  ·  {shared.mean():.1%} of union',
+        f'D3 ∩ D7 共 {shared.sum():,} 个基因，占并集 {shared.mean():.1%}',
         transform=bars.transAxes,
         va='top',
         color=UNION_RED,
@@ -89,7 +88,7 @@ def plot_union(ranking, overlap):
     bars.set(
         xlim=(-0.55, len(x) - 0.45),
         ylim=(0, exact['Genes'].max() * 1.18),
-        ylabel='Genes in exact intersection',
+        ylabel='各组合的基因数',
         yticks=[0, 2000, 4000, 6000, 8000],
     )
     bars.yaxis.set_major_formatter(StrMethodFormatter('{x:,.0f}'))
@@ -103,7 +102,10 @@ def plot_union(ranking, overlap):
         rows = np.flatnonzero(membership)
         matrix.vlines(column, rows.min(), rows.max(), color=color, lw=1.7, zorder=2)
         matrix.scatter(np.full(len(rows), column), rows, s=34, color=color, linewidths=0, zorder=3)
-    matrix.set(ylim=(2.5, -0.5), yticks=range(len(SETS)), yticklabels=SETS, xticks=[])
+    matrix.set(
+        ylim=(2.5, -0.5), yticks=range(len(SETS)),
+        yticklabels=['D3 对 D0', 'D7 对 D0', '时序 LRT'], xticks=[]
+    )
     matrix.tick_params(axis='both', length=0, labelsize=9)
     matrix.spines[:].set_visible(False)
 
@@ -118,7 +120,7 @@ def plot_union(ranking, overlap):
     scatter.text(
         0.035,
         0.95,
-        'D7 effect > D3 effect',
+        'D7 的效应大于 D3',
         transform=scatter.transAxes,
         va='top',
         color=UNION_BLUE,
@@ -127,9 +129,9 @@ def plot_union(ranking, overlap):
     direction = ranking['相对D0方向']
     same = shared & direction.isin(['均上调', '均下调'])
     for mask, label, color, marker, size, alpha in [
-        (~shared, 'One contrast', UNION_GRAY, 'o', 7, 0.28),
-        (same, 'Both, same sign', UNION_BLUE, 'o', 10, 0.48),
-        (shared & ~same, 'Both, sign reversal', UNION_RED, 'D', 29, 1),
+        (~shared, '仅一个时点达标', UNION_GRAY, 'o', 7, 0.28),
+        (same, '两时点达标且同向', UNION_BLUE, 'o', 10, 0.48),
+        (shared & ~same, '两时点达标且反向', UNION_RED, 'D', 29, 1),
     ]:
         points = ranking.loc[mask]
         scatter.scatter(
@@ -164,8 +166,8 @@ def plot_union(ranking, overlap):
     scatter.set(
         xlim=(x_min, x_max),
         ylim=(y_min, y_max),
-        xlabel='D3 vs D0 (log$_2$ fold change)',
-        ylabel='D7 vs D0 (log$_2$ fold change)',
+        xlabel='D3 对 D0 的 log₂ 表达倍数变化',
+        ylabel='D7 对 D0 的 log₂ 表达倍数变化',
     )
     scatter.spines[['left', 'bottom']].set_color(UNION_GRAY)
     scatter.tick_params(labelsize=9)
@@ -182,7 +184,7 @@ def plot_union(ranking, overlap):
     fig.text(
         0.135,
         0.073,
-        'Wald screens: BH q < 0.05 and |log$_2$FC| ≥ 1.   LRT: BH q < 0.05.   Dashed line: y = x.',
+        'Wald 筛选条件为 BH q < 0.05 且 |log₂FC| ≥ 1。时序 LRT 筛选条件为 BH q < 0.05。虚线为 y = x。',
         fontsize=9,
         color=GRAY,
     )
@@ -202,7 +204,7 @@ def plot_expression_trajectories(genes, vst, days):
     fig, panels = plt.subplots(3, 3, figsize=(11, 8.8), sharex=True, sharey=True, facecolor='white')
     fig.subplots_adjust(left=0.10, right=0.98, bottom=0.13, top=0.865, wspace=0.21, hspace=0.49)
     fig.suptitle(
-        'Candidate expression trajectories',
+        '候选基因的表达轨迹',
         x=0.10,
         y=0.955,
         ha='left',
@@ -265,30 +267,28 @@ def plot_expression_trajectories(genes, vst, days):
         xticklabels=[str(day) for day in time_points],
     )
     panels[0, 0].yaxis.set_major_locator(MultipleLocator(2))
-    fig.supxlabel('Days after injury', x=0.54, y=0.04, fontsize=16, color=INK)
-    fig.supylabel('VST expression', x=0.03, y=0.50, fontsize=16, color=INK)
+    fig.supxlabel('损伤后天数', x=0.54, y=0.04, fontsize=16, color=INK)
+    fig.supylabel('VST 表达量', x=0.03, y=0.50, fontsize=16, color=INK)
     return fig
 
 
-def plot_union_stability(detail, evidence, universe_size):
-    """绘制四方法的 Bootstrap Jaccard、候选入选率与全 VST 排名。"""
+def plot_union_stability(detail, evidence, pool_size):
+    """绘制四种方法的 Bootstrap 名单重合度与候选基因入选频率。"""
     groups = [detail.loc[detail['Method'].eq(method), 'Jaccard'].to_numpy() for method in UNION_METHODS]
     draws = detail['Draw'].nunique()
     if any(len(group) != draws or not np.isfinite(group).all() for group in groups):
         raise ValueError('Expected one defined Jaccard value per bootstrap draw and method')
-    fig = union_figure(6.15, 'Selection stability and core gene support')
+    fig = union_figure(6.15, '特征筛选稳定性与候选基因入选频率')
     distribution = fig.add_subplot(
         fig.add_gridspec(1, 1, left=0.135, right=0.424, bottom=0.199, top=0.815)[0]
     )
-    grid = fig.add_gridspec(
-        1, 2, left=0.588, right=0.963, bottom=0.199, top=0.815, width_ratios=(5, 0.86), wspace=0.19
+    frequency = fig.add_subplot(
+        fig.add_gridspec(1, 1, left=0.588, right=0.963, bottom=0.199, top=0.815)[0]
     )
-    frequency = fig.add_subplot(grid[0, 0])
-    ranks = fig.add_subplot(grid[0, 1], sharey=frequency)
     distribution.set_title(
-        'A   Overlap with full-cohort selection', loc='left', fontweight='bold', pad=39
+        'A   与全队列筛选结果的重合度', loc='left', fontweight='bold', pad=39
     )
-    frequency.set_title('B   Core gene selection and rank', loc='left', fontweight='bold', pad=39)
+    frequency.set_title('B   候选基因入选频率', loc='left', fontweight='bold', pad=39)
 
     positions = np.arange(len(groups))
     violins = distribution.violinplot(
@@ -317,7 +317,7 @@ def plot_union_stability(detail, evidence, universe_size):
         distribution.text(
             1.05,
             position,
-            f'Median = {np.median(values):.2f}',
+            f'中位数 {np.median(values):.2f}',
             transform=distribution.get_yaxis_transform(),
             color=color,
             fontsize=9,
@@ -328,14 +328,14 @@ def plot_union_stability(detail, evidence, universe_size):
         xlim=(0, 1),
         ylim=(len(groups) - 0.52, -0.52),
         yticks=positions,
-        yticklabels=['VST mean\ndifference', 'LASSO', 'Elastic Net', 'Random forest'],
+        yticklabels=[label for label, _, _ in UNION_METHODS.values()],
         xticks=np.linspace(0, 1, 6),
-        xlabel='Jaccard overlap',
+        xlabel='Jaccard 重合度',
     )
     union_axes(distribution, 'x')
     distribution.tick_params(axis='y', length=0, pad=6)
 
-    evidence = evidence.sort_values('efs_ra_rank')
+    evidence = evidence.sort_index().sort_values('Mean', ascending=False, kind='stable')
     rows = np.arange(len(evidence))
     mrc1 = evidence.index.get_loc('Mrc1')
     frequency.axhspan(mrc1 - 0.45, mrc1 + 0.45, color='#f8eeea', lw=0, zorder=0)
@@ -369,14 +369,14 @@ def plot_union_stability(detail, evidence, universe_size):
             markeredgecolor=INK,
             markersize=3.6,
             lw=0.8,
-            label='Four-method mean',
+            label='四种方法均值',
         )
     )
     frequency.set(
         xlim=(0, 1),
         ylim=(len(rows) - 0.5, -0.5),
         xticks=np.linspace(0, 1, 5),
-        xlabel='Bootstrap selection frequency',
+        xlabel='自助重采样入选频率',
         yticks=rows,
         yticklabels=evidence.index,
     )
@@ -400,32 +400,17 @@ def plot_union_stability(detail, evidence, universe_size):
         borderpad=0.15,
     )
 
-    ranks.set_axis_off()
-    ranks.set_title('EFS-RA\nrank', fontsize=9, fontweight='bold', pad=6)
-    for row, rank in zip(rows, evidence['efs_ra_rank'], strict=True):
-        ranks.text(
-            0.5,
-            row,
-            f'{rank:,}',
-            transform=ranks.get_yaxis_transform(),
-            ha='center',
-            va='center',
-            fontsize=9,
-            fontweight='bold' if row == mrc1 else 'normal',
-            color=UNION_RED if row == mrc1 else INK,
-            bbox={'boxstyle': 'round,pad=0.27', 'facecolor': '#edf1f3', 'edgecolor': 'none'},
-        )
     fig.text(
         0.135,
         0.083,
-        'Each draw resampled 4 D7 and 18 non-D7 libraries with replacement. Top 20 retains boundary ties.',
+        '每次从 D7 组和非 D7 组分别有放回地抽取 4 份和 18 份文库。保留前 20 名边界处的并列基因。',
         color=GRAY,
         fontsize=9,
     )
     fig.text(
         0.135,
         0.052,
-        f'Bootstrap pool: 3,907 Wald candidates. EFS-RA ranks: {universe_size:,} VST genes, full cohort.',
+        f'重采样基于 {pool_size:,} 个 Wald 并集候选基因。右图按四种方法的平均入选频率排序。',
         color=GRAY,
         fontsize=9,
     )
@@ -454,17 +439,13 @@ def build_union_figures(output, ranking, vst, days):
         if set(passed) != set(membership.index[membership[screen]]):
             raise ValueError(f'D{day} Wald results differ from the recorded candidate screen')
 
-    # Bootstrap frequencies use the fixed Wald pool. Refit the same rankers on all VST genes for EFS-RA.
-    rank = efs_ra_ranks(vst.sort_index().loc[:, days.index].T, days)
-    evidence = (
-        core[['基因符号']].join(frequency[[*UNION_METHODS, 'Mean']]).join(rank).set_index('基因符号')
-    )
+    evidence = core[['基因符号']].join(frequency[[*UNION_METHODS, 'Mean']]).set_index('基因符号')
     if evidence.isna().any().any():
-        raise ValueError('Missing bootstrap frequency or EFS-RA rank for a core gene')
+        raise ValueError('Missing bootstrap frequency for a core gene')
     return {
         '01_candidate_union': plot_union(ranking, overlap),
         '02_candidate_expression': plot_expression_trajectories(core, vst, days),
-        '03_selection_stability': plot_union_stability(detail, evidence, len(vst)),
+        '03_selection_stability': plot_union_stability(detail, evidence, len(ranking)),
     }
 
 
@@ -598,6 +579,7 @@ def plot_selection(output):
 
 def plot_resampling(output):
     """读取 Bootstrap 结果并绘制分布及平均入选概率最高的候选。"""
+    configure_chinese_font()
     detail = pd.read_csv(output / 'tables/bootstrap_jaccard.tsv', sep='\t')
     probabilities = pd.read_csv(
         output / 'tables/bootstrap_selection_probability.tsv', sep='\t', skipinitialspace=True
@@ -613,7 +595,7 @@ def plot_resampling(output):
     )
     boxes = box.boxplot(
         groups,
-        tick_labels=['VST mean\ndifference', 'LASSO', 'Elastic Net', 'Random\nforest'],
+        tick_labels=[UNION_METHODS[method][0] for method in METHODS],
         patch_artist=True,
         medianprops={'color': '#243744', 'linewidth': 1.6},
         flierprops={'markersize': 2, 'alpha': 0.48},
@@ -621,9 +603,9 @@ def plot_resampling(output):
     for patch, color in zip(boxes['boxes'], colors):
         patch.set_facecolor(color)
         patch.set_alpha(0.55)
-    box.set(ylim=(-0.025, 1.025), ylabel='Jaccard with full-cohort selection')
+    box.set(ylim=(-0.025, 1.025), ylabel='与全队列筛选结果的 Jaccard 重合度')
     box.set_title(
-        'a   Selection overlap across bootstrap draws', loc='left', fontsize=12, fontweight='bold'
+        'a   重采样筛选结果的重合度', loc='left', fontsize=12, fontweight='bold'
     )
     box.grid(axis='y', color='#E1E8ED', linewidth=0.75)
 
@@ -641,13 +623,13 @@ def plot_resampling(output):
             color='#243744',
         )
     lollipop.set(
-        yticks=rows, yticklabels=labels, xlim=(0, 1.12), xlabel='Mean Top 20 selection probability'
+        yticks=rows, yticklabels=labels, xlim=(0, 1.12), xlabel='进入前 20 名的平均入选概率'
     )
     lollipop.set_xticks(np.linspace(0, 1, 6))
     lollipop.xaxis.set_major_formatter(PercentFormatter(1))
     lollipop.invert_yaxis()
     lollipop.set_title(
-        'b   Top genes by selection probability', loc='left', fontsize=12, fontweight='bold'
+        'b   平均入选概率最高的基因', loc='left', fontsize=12, fontweight='bold'
     )
     lollipop.grid(axis='x', color='#E1E8ED', linewidth=0.75)
     for ax in (box, lollipop):
@@ -656,13 +638,13 @@ def plot_resampling(output):
         ax.tick_params(labelsize=9)
     count = summary['bootstrap_repeats']
     fig.suptitle(
-        f'Selection stability across {count:,} stratified bootstrap draws',
+        f'{count:,} 次分层自助重采样的筛选稳定性',
         fontsize=16,
         fontweight='bold',
     )
     fig.supxlabel(
-        'Each draw samples 4 D7 and 18 non-D7 libraries with replacement.\n'
-        'Selection includes boundary ties. Probabilities are averaged across four methods.',
+        '每次分别有放回地抽取 4 份 D7 文库和 18 份非 D7 文库。\n'
+        '保留边界处的并列基因，入选概率取四种方法的均值。',
         fontsize=9,
     )
     figures = output / 'figures'
@@ -672,31 +654,25 @@ def plot_resampling(output):
 
 
 def plot_biology(output):
-    """读入通路和标志物结果，绘制两类相关系数的对照热图。"""
+    """读入通路和标志物结果，绘制两类相关系数的对照点阵。"""
     tables = output / 'tables'
     pathways = pd.read_csv(tables / 'candidate_pathway_correlations.tsv', sep='\t')
     markers = pd.read_csv(tables / 'candidate_marker_correlations.tsv', sep='\t')
     n_libraries = len(pd.read_csv(tables / 'candidate_marker_expression.tsv', sep='\t'))
     configure_panel_style()
-    fig = plt.figure(figsize=(WIDTH_MM / 25.4, 91 / 25.4))
-    left = fig.add_axes((0.11, 0.245, 0.42, 0.50))
-    right = fig.add_axes((0.55, 0.245, 0.42, 0.50))
-    image = draw_pathways(left, pathways)
+    fig = plt.figure(figsize=(12.6, 7.2))
+    left = fig.add_axes((0.105, 0.225, 0.425, 0.59))
+    right = fig.add_axes((0.555, 0.225, 0.425, 0.59))
+    dots = draw_pathways(left, pathways)
     draw_markers(right, markers)
-    panel_heading(fig, 0.07, 0.927, 'a', 'ssGSEA pathway scores')
-    panel_heading(fig, 0.54, 0.927, 'b', 'Marker coexpression')
-    cax = fig.add_axes((0.35, 0.166, 0.34, 0.024))
-    cb = fig.colorbar(image, cax=cax, orientation='horizontal', ticks=[-1, -0.5, 0, 0.5, 1])
-    cb.ax.tick_params(labelsize=6, length=2, width=0.5, pad=2)
-    cb.outline.set_linewidth(0.45)
-    fig.text(0.32, 0.176, 'Spearman ρ', ha='right', va='center', fontsize=6.5)
+    fig.text(0.105, 0.944, 'A  候选基因与 ssGSEA 通路得分', fontsize=15, fontweight='bold')
+    fig.text(0.555, 0.944, 'B  候选基因与经典标志物共表达', fontsize=15, fontweight='bold')
+    draw_correlation_key(fig, dots, 0.105)
     fig.text(
-        0.54,
-        0.063,
-        f'{n_libraries} libraries pooled across six time points  ·  BH q < 0.05 (*) or < 0.01 (**)',
-        ha='center',
-        va='center',
-        fontsize=6.5,
+        0.105,
+        0.045,
+        f'合并六个时间点的 {n_libraries} 份文库。BH 校正后 * q < 0.05，** q < 0.01',
+        fontsize=9,
         color='#465865',
     )
     save_panel_figure(fig, output / 'figures', 'candidate_biology_correlations')

@@ -40,7 +40,7 @@ InfarctTrace/
 │   ├── 02_feature_selection/               # 两种交集模式与 22 文库并集模式
 │   │   ├── intersection_6/
 │   │   ├── intersection_22/
-│   │   └── union_22/                       # 筛选、重采样、EFS 聚合和生物学互证
+│   │   └── union_22/                       # 筛选、重采样和生物学互证
 │   └── 03_external_validation/
 │       ├── preprocessing/                 # 外部队列清洗
 │       ├── evaluation/                    # 表达与 ROC 评估
@@ -76,7 +76,7 @@ InfarctTrace/
 | 分析 | 输出 |
 |---|---|
 | 并集特征筛选 | [3,907 个基因的排序](outputs/02_feature_selection/union_22/tables/feature_ranking.tsv) · [八次文库扰动明细](outputs/02_feature_selection/union_22/tables/perturbation_selections.tsv) |
-| ssGSEA | [前八基因与七条通路的相关性热图](outputs/02_feature_selection/union_22/bio_validation/figures/ssgsea_top_candidates.png) · [相关系数、P 值和校正值](outputs/02_feature_selection/union_22/bio_validation/tables/ssgsea_correlations.tsv) |
+| ssGSEA | [前八基因与七条通路的相关性点阵图](outputs/02_feature_selection/union_22/bio_validation/figures/ssgsea_top_candidates.png) · [相关系数、P 值和校正值](outputs/02_feature_selection/union_22/bio_validation/tables/ssgsea_correlations.tsv) |
 | 200 折交叉验证 | [每折性能](outputs/02_feature_selection/union_22/resampling/tables/cv_fold_metrics.tsv) · [各方法的基因入选频率](outputs/02_feature_selection/union_22/resampling/tables/cv_selection_frequency.tsv) |
 | 1,000 次分层 Bootstrap | [Jaccard 箱线图和棒棒糖图](outputs/02_feature_selection/union_22/resampling/figures/03_selection_stability.png) · [逐次 Jaccard](outputs/02_feature_selection/union_22/resampling/tables/bootstrap_jaccard.tsv) · [各方法及综合入选频率](outputs/02_feature_selection/union_22/resampling/tables/bootstrap_selection_probability.tsv) |
 

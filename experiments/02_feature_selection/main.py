@@ -1,4 +1,4 @@
-"""调度阶段二筛选、重采样、EFS 聚合、相关分析与出图。
+"""调度阶段二筛选、重采样、相关分析与出图。
 
 读取阶段一产物和固定通路资产，按筛选模式写入结果目录。
 默认运行 22 文库并集的完整流程；已有上游产物时可以选择单独步骤。
@@ -14,11 +14,10 @@ if not __package__:
     __package__ = 'experiments.02_feature_selection'
 
 from .config import (
-    AGGREGATION_JOBS,
-    AGGREGATION_DIR,
     BIO_VALIDATION_DIR,
     BOOTSTRAPS,
     CV_REPEATS,
+    GRAPH_REG_DIR,
     MODES,
     RESAMPLING_JOBS,
     STAGE_TWO,
@@ -29,12 +28,13 @@ STEPS = (
     'selection',
     'methods',
     'resampling',
-    'efs',
     'ssgsea',
     'markers',
     'table',
     'figures',
     'analysis-figures',
+    'graph-reg',
+    'graph-reg-figures',
 )
 INTERSECTION_STEPS = ('selection', 'methods', 'figures')
 
@@ -50,7 +50,7 @@ def main():
     parser.add_argument('--output-dir', type=Path, help='筛选模式的输出目录。')
     parser.add_argument('--cv-repeats', type=int, default=CV_REPEATS)
     parser.add_argument('--bootstrap', type=int, default=BOOTSTRAPS)
-    parser.add_argument('--jobs', type=int, help='覆盖重采样和 EFS 各自的默认并行进程数。')
+    parser.add_argument('--jobs', type=int, help='覆盖重采样的默认并行进程数。')
     args = parser.parse_args()
     if min(args.cv_repeats, args.bootstrap) < 1 or (args.jobs is not None and args.jobs < 1):
         parser.error('重复次数与并行进程数必须为正数。')
@@ -70,15 +70,13 @@ def run_steps(args, selected, output, use_union):
     import matplotlib.pyplot as plt
 
     from .bio_validation import marker_coexpression, ssgsea_pathway
-    from .common import figures, resampling, selection
+    from .common import candidate_table, figures, graph_regularization, method_output, resampling, selection
     from .common.data_loader import read_ranking
-    from .methods import m05_efs_rank_agg as efs
 
     resampling_dir = output / 'resampling'
-    aggregation = output / AGGREGATION_DIR
-    aggregation_tables = aggregation / 'tables'
     biology = output / BIO_VALIDATION_DIR
     biology_tables = biology / 'tables'
+    graph_dir = output / GRAPH_REG_DIR
     if 'selection' in selected:
         selection.run_selection(output, d3_d7_only=args.mode == 'intersection_6', use_union=use_union)
     if 'methods' in selected:
@@ -94,8 +92,6 @@ def run_steps(args, selected, output, use_union):
             args.bootstrap,
             args.jobs or RESAMPLING_JOBS,
         )
-    if 'efs' in selected:
-        efs.run_analysis(output, aggregation_tables, args.cv_repeats, args.jobs or AGGREGATION_JOBS)
     if 'ssgsea' in selected:
         with plt.rc_context():
             ssgsea_pathway.run_top_candidates(output, biology)
@@ -103,8 +99,7 @@ def run_steps(args, selected, output, use_union):
     if 'markers' in selected:
         marker_coexpression.run(biology_tables)
     if 'table' in selected:
-        efs.write_candidate_frequencies(output, aggregation_tables)
-        efs.write_table(output, aggregation_tables, biology_tables)
+        candidate_table.write_candidate_tables(output, biology_tables)
     if 'figures' in selected:
         with plt.rc_context():
             figures.plot_selection(output)
@@ -112,10 +107,29 @@ def run_steps(args, selected, output, use_union):
             with plt.rc_context():
                 figures.plot_resampling(resampling_dir)
     if 'analysis-figures' in selected:
-        with plt.rc_context():
-            efs.plot_results(output, aggregation)
+        method_dir = output / 'methods'
+        saved_methods = all(
+            (method_dir / 'tables' / f'{stem}.tsv').is_file()
+            for stem in method_output.METHOD_STEMS.values()
+        )
+        if 'methods' not in selected and saved_methods:
+            method_output.plot_method_figures(method_dir)
         with plt.rc_context():
             figures.plot_biology(biology)
+        if 'ssgsea' not in selected and (biology_tables / 'ssgsea_correlations.tsv').is_file():
+            with plt.rc_context():
+                ssgsea_pathway.redraw_top_candidates(biology)
+    if 'graph-reg' in selected:
+        graph_regularization.run_experiment(
+            output,
+            graph_dir,
+            args.cv_repeats,
+            args.bootstrap,
+            args.jobs or RESAMPLING_JOBS,
+        )
+    if 'graph-reg-figures' in selected:
+        with plt.rc_context():
+            graph_regularization.plot_results(output, graph_dir)
 
 
 if __name__ == '__main__':

@@ -32,4 +32,4 @@ def export(ranking, output):
     """从联合排序表写出本方法的结果矩阵和扰动频率图。"""
     from ..common.method_output import write_method_outputs
 
-    write_method_outputs(ranking, output, METHOD, 'm04_random_forest')
+    write_method_outputs(ranking, output, METHOD)

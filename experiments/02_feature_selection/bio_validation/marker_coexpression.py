@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from .ssgsea_pathway import as_rows, correlate, get_expression, load_candidate_expression
-from ..common.plot_style import draw_heatmap
+from ..common.plot_style import draw_frozen_correlations
 from ..config import MARKERS
 
 
@@ -56,4 +56,7 @@ def run(tables):
 
 def draw_markers(ax, results):
     """绘制共表达分析图的标志物面板，共用通路面板的轴标签与色标。"""
-    return draw_heatmap(ax, results, 'marker', list(MARKERS), 3, italic_columns=True, show_genes=False)
+    return draw_frozen_correlations(
+        ax, results, 'marker', {marker: marker for marker in MARKERS}, 3,
+        italic_columns=True, show_genes=False,
+    )

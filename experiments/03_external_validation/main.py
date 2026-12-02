@@ -16,7 +16,7 @@ from .config import OUT
 
 
 BULK_STEPS = ('preprocess', 'evaluate', 'visualize')
-STEPS = (*BULK_STEPS, 'single-cell', 'summary')
+STEPS = (*BULK_STEPS, 'single-cell', 'single-cell-figures', 'summary')
 
 
 def main():
@@ -47,10 +47,13 @@ def run_steps(steps, preprocessing, output):
         from . import step03_visualize
 
         step03_visualize.run(preprocessing, evaluation)
-    if 'single-cell' in steps:
+    if steps.intersection(('single-cell', 'single-cell-figures')):
         from .supplementary import single_cell
 
-        single_cell.run(single_cell_output)
+        if 'single-cell' in steps:
+            single_cell.run(single_cell_output)
+        else:
+            single_cell.redraw(single_cell_output)
     if 'summary' in steps:
         from .supplementary import summarize
 

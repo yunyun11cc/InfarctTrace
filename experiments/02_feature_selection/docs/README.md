@@ -7,7 +7,7 @@
 ## 运行
 
 在项目根目录运行。默认使用 22 份文库和 3,907 个并集基因，依次生成排序、逐方法结果、
-重采样、EFS 比较、通路与标志物结果、图及冻结九基因表。
+重采样、通路与标志物结果、图及冻结九基因表。
 
 ```sh
 uv run --locked python experiments/02_feature_selection/main.py
@@ -20,16 +20,22 @@ uv run --locked python experiments/02_feature_selection/main.py
 | `intersection_6` | 6 × 1,141，交集 | `outputs/02_feature_selection/intersection_6/` |
 
 用 `--mode` 选择模式。交集模式运行 `selection methods figures`。
-并集模式还可运行 `resampling efs ssgsea markers table analysis-figures`。
+并集模式还可运行 `resampling ssgsea markers table analysis-figures graph-reg graph-reg-figures`。
 通过 `--steps` 只执行指定步骤，上游产物应已存在。
-单独运行 `efs` 可生成聚合排序与 CV 表。`table` 使用已保存的 Bootstrap 入选率、EFS-RA 排名和九候选通路相关表生成冻结表。`analysis-figures` 从聚合和生物学互证的统计表重绘对应分析图。
+`table` 使用已保存的筛选结果、Bootstrap 入选率与九候选通路相关表生成冻结表。`analysis-figures` 从已有的逐方法、重采样和生物学互证统计表重绘分析图。`graph-reg` 与 `graph-reg-figures` 在不改动既有基线表与冻结候选表的前提下，独立运行图拉普拉斯正则化约束实验并绘制结果图。
 
 ```sh
 uv run --locked python experiments/02_feature_selection/main.py --steps selection resampling figures
 uv run --locked python experiments/02_feature_selection/main.py --mode intersection_6 --output-dir outputs/02_feature_selection/intersection_6_rerun
 ```
 
-`--output-dir` 可指定单个筛选模式的输出根目录。逐方法结果写入 `methods/`，并集模式另有 `resampling/`、`aggregation/` 和 `bio_validation/`。交集绘图需要中文字体，例如 Noto Sans CJK SC 或 PingFang SC。 [结果解读](results.md)
+已有分析结果时，用以下命令重绘并集版的全部中文图。
+
+```sh
+uv run --locked python experiments/02_feature_selection/main.py --mode union_22 --steps figures analysis-figures
+```
+
+`--output-dir` 可指定单个筛选模式的输出根目录。逐方法结果写入 `methods/`，并集模式另有 `resampling/` 和 `bio_validation/`。绘图需要中文字体，例如 Noto Sans CJK SC 或 PingFang SC。 [结果解读](results.md)
 
 ## 筛选与稳定性
 
@@ -46,7 +52,7 @@ uv run --locked python experiments/02_feature_selection/main.py --mode intersect
 按均值差排序，14 个基因在全部 8 次扰动中进入前 20，均属于原交集。稳定入选的前四是 `C1qtnf3`、`Cthrc1`、`Kif26b` 和 `Col24a1`。
 
 - [完整基因排序](../../../outputs/02_feature_selection/union_22/tables/feature_ranking.tsv) · [八次扰动明细](../../../outputs/02_feature_selection/union_22/tables/perturbation_selections.tsv) · [运行摘要](../../../outputs/02_feature_selection/union_22/reports/selection_summary.json)
-- [差异基因并集](../../../outputs/02_feature_selection/union_22/figures/01_candidate_union.png) · [六时点表达轨迹](../../../outputs/02_feature_selection/union_22/figures/02_candidate_expression.png) · [Bootstrap 稳定性与 EFS-RA 排名](../../../outputs/02_feature_selection/union_22/figures/03_selection_stability.png)
+- [差异基因并集](../../../outputs/02_feature_selection/union_22/figures/01_candidate_union.png) · [六时点表达轨迹](../../../outputs/02_feature_selection/union_22/figures/02_candidate_expression.png) · [Bootstrap 筛选稳定性](../../../outputs/02_feature_selection/union_22/figures/03_selection_stability.png) · [冻结候选表](../../../outputs/02_feature_selection/union_22/tables/frozen_candidates.tsv)
 
 表达轨迹图的散点代表单份文库，折线连接各采样日的 VST 均值，浅色带标出 D7。横轴按采样顺序等距排列，各基因面板使用同一纵轴。
 
@@ -60,7 +66,7 @@ uv run --locked python experiments/02_feature_selection/main.py --mode intersect
 uv run --locked python experiments/02_feature_selection/main.py --steps ssgsea
 ```
 
-[热图、打分矩阵及统计表](results.md#22-文库并集的-ssgsea)
+[相关性点阵图、打分矩阵及统计表](results.md#22-文库并集的-ssgsea)
 
 ## 重复分层交叉验证与 Bootstrap
 
@@ -77,6 +83,16 @@ uv run --locked python -u experiments/02_feature_selection/main.py --steps resam
 ```
 
 [性能表、概率表和稳定性图](results.md#22-文库并集的重复交叉验证与-bootstrap)
+
+## 图拉普拉斯正则化约束实验
+
+在 `union_22`（22 × 3,907）的类别平衡弹性网络逻辑回归（`C=1`，`l1_ratio=0.5`）目标函数中加入基于训练集正共表达 $k$-NN 图（`k=15`，`r ≥ 0.5`）的对称归一化拉普拉斯惩罚项 $\frac{\lambda_G}{2} w^\top \mathcal{L} w$，使用带自适应重启的 FISTA 求解凸最优解。当 $\lambda_G = 0$ 时退化为原弹性网络基线。所有构图与标准化均严格在每个训练折（4 折 × 50 次共 200 折）或每次分层 Bootstrap 样本（1,000 次）内独立完成，扫描 $\lambda_G \in \{0, 0.25, 0.5, 1, 2, 5, 10\}$ 并以 $\lambda_G = 1$ 与既有阶段 02 基线对照。产物写入 `outputs/02_feature_selection/union_22/graph_regularization/`，不改动原有基线表和冻结候选表。
+
+```sh
+uv run --locked python -u experiments/02_feature_selection/main.py --steps graph-reg graph-reg-figures
+```
+
+[图正则化消融、基线对照与共表达模块结果](results.md#22-文库并集的图拉普拉斯正则化约束实验)
 
 ## 22 文库交集输出
 

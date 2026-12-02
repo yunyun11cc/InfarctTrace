@@ -1,11 +1,10 @@
 """发现队列前八基因的ssGSEA 分析及冻结九候选的通路互证。
 
 读取阶段一 VST、GSM 纳入表、基因 ID 映射、并集排序和固定通路成员。
-导出 NES、Spearman 相关、BH 校正和敏感性源表，以及相应热图。
+导出 NES、Spearman 相关、BH 校正和敏感性源表，以及相关性点阵图。
 """
 
 import json
-from textwrap import wrap
 
 import gseapy
 import matplotlib.pyplot as plt
@@ -14,7 +13,13 @@ import pandas as pd
 from scipy.stats import false_discovery_control, rankdata
 
 from ..common.data_loader import read_main_days, read_ranking, read_vst
-from ..common.plot_style import PATHWAY_LABELS, draw_heatmap
+from ..common.plot_style import (
+    PATHWAY_LABELS,
+    configure_panel_style,
+    draw_correlation_dots,
+    draw_correlation_key,
+    draw_frozen_correlations,
+)
 from ..config import (
     CORE_GENES,
     CORRELATION_PERMUTATIONS,
@@ -103,64 +108,21 @@ def as_rows(genes, features, statistics):
 
 
 def plot_correlations(genes, pathways, rho, p, figure_path):
-    """绘制前八基因通路热图，标注双侧置换原始 P 值。"""
-    fig, ax = plt.subplots(figsize=(10.6, 6.0))
-    fig.subplots_adjust(left=0.135, right=0.90, bottom=0.13, top=0.735)
-    fig.text(0.135, 0.95, 'Core gene expression and pathway enrichment', fontsize=17, fontweight='bold')
-    image = ax.imshow(rho, cmap='RdBu_r', vmin=-1, vmax=1, aspect='auto')
-    labels = ['\n'.join(wrap(name, width=15, break_long_words=False)) for name in pathways['Pathway']]
-    labels = [
-        label.replace('Cytokine–receptor\ninteraction', 'Cytokine–\nreceptor interaction')
-        for label in labels
-    ]
-    ax.set_xticks(range(len(pathways)), labels)
-    ax.set_yticks(range(len(genes)), genes)
-    ax.xaxis.tick_top()
-    ax.tick_params(axis='both', length=0, labelsize=9, pad=8)
-    for tick in ax.get_yticklabels():
-        tick.set_fontstyle('italic')
-    for group, color in [('Inflammation', '#35566B'), ('Fibrosis', '#855743')]:
-        columns = np.flatnonzero(pathways['Group'].eq(group))
-        left, right = columns[0] - 0.44, columns[-1] + 0.44
-        ax.plot(
-            [left, right],
-            [1.18, 1.18],
-            transform=ax.get_xaxis_transform(),
-            color=color,
-            linewidth=2,
-            clip_on=False,
-        )
-        ax.text(
-            (left + right) / 2,
-            1.205,
-            group,
-            transform=ax.get_xaxis_transform(),
-            ha='center',
-            va='bottom',
-            color=color,
-            fontsize=10,
-            fontweight='bold',
-        )
-    ax.axvline(pathways['Group'].eq('Inflammation').sum() - 0.5, color='white', linewidth=2)
-    for row, column in np.ndindex(rho.shape):
-        stars = '**' if p[row, column] < 0.01 else '*' if p[row, column] < 0.05 else ''
-        value = rho[row, column]
-        ax.text(
-            column,
-            row,
-            f'{value:.2f}{stars}',
-            ha='center',
-            va='center',
-            fontsize=9,
-            color='white' if abs(value) >= 0.65 else '#172B3A',
-        )
-    ax.spines[:].set_visible(False)
-    cax = fig.add_axes((0.925, 0.24, 0.012, 0.32))
-    fig.colorbar(image, cax=cax, ticks=[-1, -0.5, 0, 0.5, 1], label='Spearman ρ')
+    """绘制前八基因的通路相关性点阵，标注双侧置换原始 P 值。"""
+    configure_panel_style()
+    fig, ax = plt.subplots(figsize=(10.6, 6.7))
+    fig.subplots_adjust(left=0.135, right=0.95, bottom=0.225, top=0.815)
+    fig.text(0.135, 0.944, '前八候选基因表达与 ssGSEA 通路得分的相关性',
+             fontsize=17, fontweight='bold')
+    labels = [PATHWAY_LABELS[pathway_id] for pathway_id in pathways.index]
+    dots = draw_correlation_dots(
+        ax, genes, labels, rho, p, pathways['Group'].eq('Inflammation').sum()
+    )
+    draw_correlation_key(fig, dots, 0.135)
     fig.text(
         0.135,
-        0.065,
-        '* P < 0.05,  ** P < 0.01  |  Two-sided permutation P, before BH correction',
+        0.045,
+        '双侧置换检验原始 P 值（* P < 0.05，** P < 0.01）',
         fontsize=9,
         color='#4A565F',
     )
@@ -168,8 +130,21 @@ def plot_correlations(genes, pathways, rho, p, figure_path):
     plt.close(fig)
 
 
+def redraw_top_candidates(output):
+    """按已保存的基因和通路顺序重绘前八候选点阵。"""
+    table = pd.read_csv(output / 'tables/ssgsea_correlations.tsv', sep='\t')
+    genes = table['Gene'].drop_duplicates()
+    pathways = table[['PathwayID', 'Group']].drop_duplicates().set_index('PathwayID')
+    rho = table.pivot(index='Gene', columns='PathwayID', values='Spearman_rho')
+    p = table.pivot(index='Gene', columns='PathwayID', values='P')
+    directory = output / 'figures'
+    directory.mkdir(parents=True, exist_ok=True)
+    plot_correlations(genes, pathways, rho.loc[genes, pathways.index].to_numpy(),
+                      p.loc[genes, pathways.index].to_numpy(), directory / 'ssgsea_top_candidates.png')
+
+
 def run_top_candidates(selection_dir, output):
-    """为并集排名前八的候选生成ssGSEA 表、敏感性结果与热图。"""
+    """为并集排名前八的候选生成 ssGSEA 表、敏感性结果与点阵图。"""
     ranking = read_ranking(selection_dir)
     genes = ranking.nsmallest(TOP_PATHWAY_GENES, '排名')['基因符号']
     days = read_main_days()
@@ -367,12 +342,12 @@ def load_candidate_expression():
 
 
 def run_frozen_candidates(tables):
-    """为冻结九候选运行通路分析，返回热图的长表。"""
+    """为冻结九候选运行通路分析，返回绘图所需的长表。"""
     vst, expression, ids, days, _ = load_candidate_expression()
     tables.mkdir(parents=True, exist_ok=True)
     return pathway_data(vst, expression, ids, days, tables)
 
 
 def draw_pathways(ax, results):
-    """为共表达分析图的通路面板绘图，并返回可供共享色标使用的图像。"""
-    return draw_heatmap(ax, results, 'pathway_id', tuple(PATHWAY_LABELS.values()), 4)
+    """绘制通路面板，并返回可供共享色标使用的圆点。"""
+    return draw_frozen_correlations(ax, results, 'pathway_id', PATHWAY_LABELS, 4)

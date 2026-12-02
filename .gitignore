@@ -43,6 +43,7 @@ __pycache__/
 .pytest_cache/
 
 # Local state, credentials and incomplete downloads
+/.vscode/
 .DS_Store
 ._*
 .env

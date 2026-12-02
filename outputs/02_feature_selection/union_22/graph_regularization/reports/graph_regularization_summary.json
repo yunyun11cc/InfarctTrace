@@ -1,0 +1,214 @@
+{
+  "method": "图正则弹性网络",
+  "formulation": "balanced logistic loss + lam1*||w||_1 + (lam2/2)*||w||_2^2 + (lam_g/2)*w^T L w",
+  "laplacian": "symmetric normalized Laplacian L = I_nz - D^{-1/2} W D^{-1/2} on training-fold positive co-expression k-NN graph",
+  "solver": "FISTA with adaptive gradient restart (O’Donoghue & Candes, 2015)",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "hyperparameters": {
+    "C": 1,
+    "l1_ratio": 0.5,
+    "k_neighbors": 15,
+    "min_corr": 0.5,
+    "lambda_g_default": 1.0,
+    "lambda_g_grid": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "top_k": 20,
+    "seed": 252027
+  },
+  "full_cohort_graph": {
+    "nodes": 3907,
+    "edges": 48886,
+    "isolated_nodes": 0,
+    "mean_degree": 25.02482723317123,
+    "median_degree": 21.0,
+    "density": 0.006406765804703336
+  },
+  "full_cohort_sweep": [
+    {
+      "lambda_g": 0.0,
+      "n_iter": 1088,
+      "active_features": 52,
+      "selected_top_k": 20,
+      "dirichlet_energy": 0.8590481832069126,
+      "subgraph_edges": 24,
+      "subgraph_density": 0.12631578947368421
+    },
+    {
+      "lambda_g": 0.25,
+      "n_iter": 975,
+      "active_features": 65,
+      "selected_top_k": 20,
+      "dirichlet_energy": 0.8203187056513078,
+      "subgraph_edges": 23,
+      "subgraph_density": 0.12105263157894737
+    },
+    {
+      "lambda_g": 0.5,
+      "n_iter": 991,
+      "active_features": 73,
+      "selected_top_k": 20,
+      "dirichlet_energy": 0.7944629894705262,
+      "subgraph_edges": 24,
+      "subgraph_density": 0.12631578947368421
+    },
+    {
+      "lambda_g": 1.0,
+      "n_iter": 722,
+      "active_features": 99,
+      "selected_top_k": 20,
+      "dirichlet_energy": 0.7586161978805298,
+      "subgraph_edges": 28,
+      "subgraph_density": 0.14736842105263157
+    },
+    {
+      "lambda_g": 2.0,
+      "n_iter": 641,
+      "active_features": 130,
+      "selected_top_k": 20,
+      "dirichlet_energy": 0.7084841775419787,
+      "subgraph_edges": 28,
+      "subgraph_density": 0.14736842105263157
+    },
+    {
+      "lambda_g": 5.0,
+      "n_iter": 565,
+      "active_features": 211,
+      "selected_top_k": 20,
+      "dirichlet_energy": 0.6366238264014296,
+      "subgraph_edges": 32,
+      "subgraph_density": 0.16842105263157894
+    },
+    {
+      "lambda_g": 10.0,
+      "n_iter": 529,
+      "active_features": 329,
+      "selected_top_k": 20,
+      "dirichlet_energy": 0.56051109490885,
+      "subgraph_edges": 31,
+      "subgraph_density": 0.1631578947368421
+    }
+  ],
+  "paired_omissions": [
+    {
+      "重抽样编号": 1,
+      "排除D3": "GSM7992334",
+      "排除D7": "GSM7992338",
+      "入选基因数": 20,
+      "与全样本名单Jaccard": 0.48148148148148145,
+      "归一化Dirichlet能量": 0.6917483794809699
+    },
+    {
+      "重抽样编号": 2,
+      "排除D3": "GSM7992334",
+      "排除D7": "GSM7992339",
+      "入选基因数": 20,
+      "与全样本名单Jaccard": 0.3793103448275862,
+      "归一化Dirichlet能量": 0.7261571960002726
+    },
+    {
+      "重抽样编号": 3,
+      "排除D3": "GSM7992334",
+      "排除D7": "GSM7992340",
+      "入选基因数": 20,
+      "与全样本名单Jaccard": 0.25,
+      "归一化Dirichlet能量": 0.7087145357465807
+    },
+    {
+      "重抽样编号": 4,
+      "排除D3": "GSM7992334",
+      "排除D7": "GSM7992341",
+      "入选基因数": 20,
+      "与全样本名单Jaccard": 0.42857142857142855,
+      "归一化Dirichlet能量": 0.6857267326377366
+    },
+    {
+      "重抽样编号": 5,
+      "排除D3": "GSM7992337",
+      "排除D7": "GSM7992338",
+      "入选基因数": 20,
+      "与全样本名单Jaccard": 0.42857142857142855,
+      "归一化Dirichlet能量": 0.6658753061229351
+    },
+    {
+      "重抽样编号": 6,
+      "排除D3": "GSM7992337",
+      "排除D7": "GSM7992339",
+      "入选基因数": 20,
+      "与全样本名单Jaccard": 0.3333333333333333,
+      "归一化Dirichlet能量": 0.6913839150751232
+    },
+    {
+      "重抽样编号": 7,
+      "排除D3": "GSM7992337",
+      "排除D7": "GSM7992340",
+      "入选基因数": 20,
+      "与全样本名单Jaccard": 0.2903225806451613,
+      "归一化Dirichlet能量": 0.7161312478808551
+    },
+    {
+      "重抽样编号": 8,
+      "排除D3": "GSM7992337",
+      "排除D7": "GSM7992341",
+      "入选基因数": 20,
+      "与全样本名单Jaccard": 0.3793103448275862,
+      "归一化Dirichlet能量": 0.7489442360892581
+    }
+  ],
+  "cv_splits": 200,
+  "bootstrap_repeats": 1000,
+  "paired_wilcoxon_tests": {
+    "vs_sklearn_ElasticNet_CV_AUROC": {
+      "n": 200,
+      "mean_diff": 0.01475,
+      "median_diff": 0.0,
+      "p_value": 0.0011740333590765947
+    },
+    "vs_sklearn_ElasticNet_CV_AUPRC": {
+      "n": 200,
+      "mean_diff": 0.030416666666666665,
+      "median_diff": 0.0,
+      "p_value": 0.0012080284739573587
+    },
+    "vs_sklearn_LASSO_CV_AUROC": {
+      "n": 200,
+      "mean_diff": 0.07200000000000001,
+      "median_diff": 0.0,
+      "p_value": 5.524761435927285e-10
+    },
+    "vs_FISTA_lambda0_CV_AUROC": {
+      "n": 200,
+      "mean_diff": 0.0095,
+      "median_diff": 0.0,
+      "p_value": 0.023241487681621813
+    },
+    "vs_FISTA_lambda0_CV_AUPRC": {
+      "n": 200,
+      "mean_diff": 0.021666666666666664,
+      "median_diff": 0.0,
+      "p_value": 0.0032830649171196424
+    },
+    "vs_sklearn_ElasticNet_Bootstrap_Jaccard": {
+      "n": 1000,
+      "mean_diff": 0.0019939723433254255,
+      "median_diff": 0.0,
+      "p_value": 0.24577939224971945
+    },
+    "vs_FISTA_lambda0_Bootstrap_Jaccard": {
+      "n": 1000,
+      "mean_diff": 0.010856418248141077,
+      "median_diff": 0.0,
+      "p_value": 2.294161542677415e-09
+    }
+  }
+}

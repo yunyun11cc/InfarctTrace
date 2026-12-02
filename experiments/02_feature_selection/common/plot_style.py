@@ -1,4 +1,4 @@
-"""阶段二现有单图、分析组图和相关热图的绘图配置。
+"""阶段二的绘图配置与相关性点阵。
 
 函数设置 Matplotlib 字体、颜色和 DPI，绘图会写入调用方指定的目录。
 """
@@ -9,7 +9,6 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
-from matplotlib.patches import Rectangle
 import numpy as np
 
 from ..config import CORE_GENES
@@ -23,37 +22,47 @@ INK = '#192D3B'
 CHINESE_FONTS = ('Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', 'Source Han Sans SC', 'SimHei')
 UNION_BLUE, UNION_RED, UNION_GRAY = '#1f5c7e', '#a63a2a', '#8c9ba5'
 UNION_METHODS = {
-    '均值差': ('VST mean difference', UNION_BLUE, 'o'),
+    '均值差': ('VST 均值差', UNION_BLUE, 'o'),
     'LASSO': ('LASSO', '#596f80', 's'),
-    'ElasticNet': ('Elastic Net', UNION_GRAY, '^'),
-    '随机森林': ('Random forest', UNION_RED, 'D'),
+    'ElasticNet': ('弹性网络', UNION_GRAY, '^'),
+    '随机森林': ('随机森林', UNION_RED, 'D'),
 }
 
 PANEL_BLUE = '#2A6385'
 PANEL_WARM = '#A64B32'
-WIDTH_MM = 183
 PATHWAY_LABELS = {
-    'mmu04064': 'NF-κB',
-    'R-MMU-844456': 'NLRP3\ninflammasome',
-    'mmu04668': 'TNF',
-    'mmu04060': 'Cytokine–\nreceptor',
-    'mmu04350': 'TGF-β',
-    'R-MMU-1474244': 'ECM\norganization',
-    'R-MMU-1474290': 'Collagen\nformation',
+    'mmu04064': 'NF-κB\n信号',
+    'R-MMU-844456': 'NLRP3\n炎症小体',
+    'mmu04668': 'TNF\n信号',
+    'mmu04060': '细胞因子与\n受体互作',
+    'mmu04350': 'TGF-β\n信号',
+    'R-MMU-1474244': '细胞外\n基质组织',
+    'R-MMU-1474290': '胶原\n形成',
 }
 NORM = TwoSlopeNorm(0, vmin=-1, vmax=1)
 CORRELATION_CMAP = LinearSegmentedColormap.from_list(
     'blue_white_rust', [PANEL_BLUE, '#FAF9F5', PANEL_WARM]
 )
-CORRELATION_CMAP.set_bad('#E6E6E6')
+
+
+def chinese_font():
+    """返回可用的简体中文字体。"""
+    fonts = {font.name for font in font_manager.fontManager.ttflist}
+    family = next((name for name in CHINESE_FONTS if name in fonts), None)
+    if family is None:
+        raise RuntimeError('未找到中文字体。请安装 Noto Sans CJK SC 后重新运行。')
+    return family
+
+
+def configure_chinese_font():
+    """为同一张图中的中文、基因名和统计符号设置字体。"""
+    plt.rcParams['font.family'] = ['Arial', chinese_font(), 'DejaVu Sans']
 
 
 def configure_style():
     """应用并集图的字体、边框和配色。"""
     matplotlib.rcParams.update(
         {
-            'font.family': 'sans-serif',
-            'font.sans-serif': ['Arial', 'Helvetica', 'DejaVu Sans'],
             'font.size': 7,
             'text.color': INK,
             'axes.labelcolor': INK,
@@ -73,17 +82,14 @@ def configure_style():
             'savefig.facecolor': 'white',
         }
     )
+    configure_chinese_font()
 
 
 def configure_intersection_style():
     """选取已安装中文字体并设置交集图的轴样式。"""
-    fonts = {font.name for font in font_manager.fontManager.ttflist}
-    family = next((name for name in CHINESE_FONTS if name in fonts), None)
-    if family is None:
-        raise RuntimeError('未找到中文字体。请安装 Noto Sans CJK SC 后重新运行。')
     plt.rcParams.update(
         {
-            'font.family': [family, 'DejaVu Sans'],
+            'font.family': [chinese_font(), 'DejaVu Sans'],
             'font.size': 10,
             'axes.unicode_minus': False,
             'axes.spines.top': False,
@@ -112,8 +118,6 @@ def configure_panel_style():
     """应用分析面板的排版和字体设置。"""
     matplotlib.rcParams.update(
         {
-            'font.family': 'sans-serif',
-            'font.sans-serif': ['Arial', 'Helvetica', 'DejaVu Sans'],
             'font.size': 7,
             'text.color': INK,
             'axes.labelcolor': INK,
@@ -133,12 +137,7 @@ def configure_panel_style():
             'savefig.facecolor': 'white',
         }
     )
-
-
-def panel_heading(fig, x, y, label, title):
-    """在图的指定坐标添加面板序号和标题。"""
-    fig.text(x, y, label, fontsize=8, fontweight='bold', va='baseline')
-    fig.text(x + 0.022, y, title, fontsize=7, fontweight='bold', va='baseline')
+    configure_chinese_font()
 
 
 def save_panel_figure(fig, output, stem):
@@ -147,62 +146,79 @@ def save_panel_figure(fig, output, stem):
     fig.savefig(output / f'{stem}.png', dpi=240)
 
 
-def draw_heatmap(
-    ax, results, feature, labels, inflammation_columns, italic_columns=False, show_genes=True
+def draw_frozen_correlations(
+    ax, results, feature, labels, inflammation_columns, *, italic_columns=False, show_genes=True
 ):
-    """用共同色标绘制 Spearman ρ，按传入的 q 值标注显著性。"""
+    """按固定基因与特征顺序绘制九个候选基因，并以 BH q 值标注星号。"""
     rho = results.pivot(index='gene', columns=feature, values='rho')
     q = results.pivot(index='gene', columns=feature, values='q')
-    ordered_columns = results[feature].unique()
-    rho = rho.loc[list(CORE_GENES), ordered_columns].to_numpy()
-    q = q.loc[list(CORE_GENES), ordered_columns].to_numpy()
-    image = ax.imshow(rho, cmap=CORRELATION_CMAP, norm=NORM, interpolation='nearest', aspect='auto')
-    ax.set_xticks(range(len(labels)), labels, fontstyle='italic' if italic_columns else 'normal')
-    ax.set_yticks(
-        range(len(CORE_GENES)), CORE_GENES if show_genes else [''] * len(CORE_GENES), fontstyle='italic'
+    return draw_correlation_dots(
+        ax, CORE_GENES, list(labels.values()),
+        rho.loc[list(CORE_GENES), list(labels)].to_numpy(),
+        q.loc[list(CORE_GENES), list(labels)].to_numpy(),
+        inflammation_columns, italic_columns=italic_columns, show_genes=show_genes,
     )
-    ax.tick_params(axis='both', length=0, pad=3, labelsize=6)
+
+
+def draw_correlation_dots(
+    ax, genes, labels, rho, significance, inflammation_columns, *,
+    italic_columns=False, show_genes=True,
+):
+    """用圆点面积表示 |ρ|，颜色表示带符号的 ρ，并标注对应显著性。"""
+    rows, columns = np.where(np.isfinite(rho))
+    values = rho[rows, columns]
+    dots = ax.scatter(columns, rows, s=16 + 132 * np.abs(values), c=values,
+                      cmap=CORRELATION_CMAP, norm=NORM, edgecolors='#7b8790', linewidths=0.45)
+    for (row, col), value in np.ndenumerate(rho):
+        if not np.isfinite(value):
+            ax.text(col, row, '不可估计', ha='center', va='center', color=GRAY, fontsize=8)
+            continue
+        level = significance[row, col]
+        stars = '**' if level < 0.01 else '*' if level < 0.05 else ''
+        ax.annotate(f'{value:.2f}{stars}'.replace('-', '−'), (col, row), xytext=(0, -7),
+                    textcoords='offset points', ha='center', va='top', fontsize=9)
+
+    ax.set(xlim=(-0.5, len(labels) - 0.5), ylim=(len(genes) - 0.32, -0.54))
+    ax.set_xticks(range(len(labels)), labels, fontstyle='italic' if italic_columns else 'normal')
+    ax.set_yticks(range(len(genes)), genes if show_genes else [''] * len(genes), fontstyle='italic')
+    ax.tick_params(axis='both', length=0, pad=8, labelsize=10)
     ax.xaxis.tick_top()
     for tick in ax.get_yticklabels():
         if tick.get_text() == 'Mrc1':
             tick.set_color(PANEL_WARM)
             tick.set_fontweight('bold')
     ax.spines[:].set_visible(False)
-    for x in np.arange(0.5, rho.shape[1] - 0.5):
-        ax.axvline(x, color='white', lw=1.5 if x == inflammation_columns - 0.5 else 0.45)
-    for y in np.arange(0.5, rho.shape[0] - 0.5):
-        ax.axhline(y, color='white', lw=0.45)
-    for (row, col), value in np.ndenumerate(rho):
-        stars = '**' if q[row, col] < 0.01 else '*' if q[row, col] < 0.05 else ''
-        color = 'white' if abs(value) >= 0.78 else INK
-        label = f'{value:.2f}{stars}'.replace('-', '−') if np.isfinite(value) else 'NA'
-        ax.text(col, row, label, ha='center', va='center', color=color, fontsize=5.5)
-    ax.add_patch(
-        Rectangle(
-            (-0.48, len(CORE_GENES) - 1.48),
-            len(labels) - 0.04,
-            0.96,
-            fill=False,
-            edgecolor=PANEL_WARM,
-            lw=0.85,
-            clip_on=False,
-        )
-    )
+    ax.spines['top'].set_visible(True)
+    ax.spines['top'].set_color('#909da6')
+    draw_correlation_groups(ax, len(labels), inflammation_columns)
+    return dots
+
+
+def draw_correlation_groups(ax, columns, inflammation_columns):
+    """标出炎症和纤维化特征所在的列。"""
+    transform = ax.get_xaxis_transform()
     for left, right, label, color in [
-        (-0.45, inflammation_columns - 0.55, 'Inflammation', BLUE),
-        (inflammation_columns - 0.45, len(labels) - 0.55, 'Fibrosis', PANEL_WARM),
+        (-0.45, inflammation_columns - 0.55, '炎症', BLUE),
+        (inflammation_columns - 0.45, columns - 0.55, '纤维化', PANEL_WARM),
     ]:
-        transform = ax.get_xaxis_transform()
-        ax.plot([left, right], [1.18, 1.18], transform=transform, color=color, lw=1, clip_on=False)
+        ax.plot([left, right], [1.12, 1.12], transform=transform, color=color, lw=1, clip_on=False)
         ax.text(
             (left + right) / 2,
-            1.205,
+            1.14,
             label,
             transform=transform,
             ha='center',
             va='bottom',
             color=color,
-            fontsize=6.5,
+            fontsize=9,
             fontweight='bold',
         )
-    return image
+
+
+def draw_correlation_key(fig, dots, left):
+    """为整张图添加统一的相关系数色标。"""
+    cax = fig.add_axes((left, 0.125, 0.36, 0.025))
+    bar = fig.colorbar(dots, cax=cax, orientation='horizontal', ticks=[-1, -0.5, 0, 0.5, 1])
+    bar.ax.tick_params(labelsize=9)
+    fig.text(left + 0.385, 0.1375, 'Spearman 相关系数 ρ，圆点越大，相关越强',
+             fontsize=10, va='center')

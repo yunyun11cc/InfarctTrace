@@ -42,11 +42,11 @@
 |---|---:|---|
 | 六文库交集 | 6 × 1,141 | [排序](../../../outputs/02_feature_selection/intersection_6/tables/feature_ranking.tsv) · [扰动明细](../../../outputs/02_feature_selection/intersection_6/tables/perturbation_selections.tsv) |
 | 22 文库交集 | 22 × 1,141 | [排序](../../../outputs/02_feature_selection/intersection_22/tables/feature_ranking.tsv) · [扰动明细](../../../outputs/02_feature_selection/intersection_22/tables/perturbation_selections.tsv) · [筛选稳定性图](../../../outputs/02_feature_selection/intersection_22/figures/03_selection_stability.png) |
-| 22 文库并集 | 22 × 3,907 | [排序](../../../outputs/02_feature_selection/union_22/tables/feature_ranking.tsv) · [八次扰动明细](../../../outputs/02_feature_selection/union_22/tables/perturbation_selections.tsv) · [Bootstrap 稳定性与 EFS-RA 排名](../../../outputs/02_feature_selection/union_22/figures/03_selection_stability.png) |
+| 22 文库并集 | 22 × 3,907 | [排序](../../../outputs/02_feature_selection/union_22/tables/feature_ranking.tsv) · [八次扰动明细](../../../outputs/02_feature_selection/union_22/tables/perturbation_selections.tsv) · [Bootstrap 筛选稳定性](../../../outputs/02_feature_selection/union_22/figures/03_selection_stability.png) |
 
 ## 22 文库并集的 ssGSEA
 
-热图关联并集排序前八基因与七条炎症或纤维化通路。八个基因均与细胞外基质组织和胶原形成的得分呈正相关。`C1qtnf3` 与这两条通路的相关系数分别为 **0.970、0.962**。56 个基因–通路配对中，33 个在 BH 校正后 `q < 0.05`。各时间点共同进入相关性分析。
+点阵图展示并集排序前八基因与七条炎症或纤维化通路的相关性。圆点大小表示相关强度，蓝色表示负相关，红色表示正相关。八个基因均与细胞外基质组织和胶原形成的得分呈正相关。`C1qtnf3` 与这两条通路的相关系数分别为 **0.970、0.962**。56 个基因–通路配对中，33 个在 BH 校正后 `q < 0.05`。各时间点共同进入相关性分析。
 
 ![八个核心基因与七条通路的 Spearman 相关性](../../../outputs/02_feature_selection/union_22/bio_validation/figures/ssgsea_top_candidates.png)
 
@@ -72,15 +72,9 @@
 - [Bootstrap 基因入选概率](../../../outputs/02_feature_selection/union_22/resampling/tables/bootstrap_selection_probability.tsv) · [逐次 Jaccard](../../../outputs/02_feature_selection/union_22/resampling/tables/bootstrap_jaccard.tsv) · [Jaccard 箱线图与棒棒糖图](../../../outputs/02_feature_selection/union_22/resampling/figures/03_selection_stability.png)
 - [运行摘要与随机种子](../../../outputs/02_feature_selection/union_22/resampling/reports/resampling_summary.json) · [分析方法和复现命令](README.md#重复分层交叉验证与-bootstrap)
 
-## EFS 聚合与候选入选率
+## 冻结候选的 Bootstrap 入选率
 
-[EFS 交叉验证比较图](../../../outputs/02_feature_selection/union_22/aggregation/figures/efs_cv_auroc.png) · [九候选入选率与名次](../../../outputs/02_feature_selection/union_22/aggregation/figures/candidate_selection_frequency.png)
-
-在固定的 3,907 基因并集候选池及阶段 01 VST 上做四折、50 次重复分层交叉验证。每个验证折含一份 D7 文库，曲线表示 200 折 AUROC 的均值。每折只用训练数据做特征排序和标准化，以同一 L2 逻辑回归（C = 1、类别平衡权重）比较四个基选择器和三个聚合策略。在 5–30 的每个特征数上均采用精确 k，排序边界并列时按 Ensembl ID 确定顺序。稀疏选择器得分不足 k 个正值时，剩余名额也依该规则填补。
-
-聚合是对 Ding 等人三种思路的本项目实现。EFS-RA 取四种选择器绝对得分的平均降序名次，并列取平均名次。EFS-SA 取各方法 min–max 归一化后得分的平均值。EFS-IA 按基因同时进入四个排序前缀要求的最小前缀长度排序，完整计入并列块，再用 EFS-RA 打破并列。这三种实现使用原始四个选择器。统一分类器下，Elastic Net 选择器最高为 **0.99075（k = 26）**，EFS-RA 和 EFS-IA 最高均为 **0.98275（k = 25）**，EFS-SA 最高为 **0.97250（k = 23）**。空心星为历史 Elastic Net 筛选及原模型重拟合方案的 Top 20 AUROC **0.95725**。候选池和 VST 来自全队列，折间复用同一批文库。逐折标准差用于描述波动，曲线峰值供队列内比较。 [方法论文](https://doi.org/10.1016/j.patcog.2025.112809) · [均值与样本标准差](../../../outputs/02_feature_selection/union_22/aggregation/tables/efs_cv_summary.tsv) · [逐折数据](../../../outputs/02_feature_selection/union_22/aggregation/tables/efs_cv_folds.tsv) · [历史参考值](../../../outputs/02_feature_selection/union_22/resampling/tables/cv_summary.tsv)
-
-九个待验证基因按全队列 EFS-RA 名次排列。图中各形状对应四个基选择器，深色棒棒糖表示四个 Bootstrap 入选率的算术平均。沿用阶段 02 的 Bootstrap 筛选规则，单次抽样保留 Top 20 边界并列并排除零分。`Mrc1` 的平均入选率为 44.15%，在 3,907 个候选中居首，全队列 EFS-RA 名次为第 8。 [九基因入选率](../../../outputs/02_feature_selection/union_22/aggregation/tables/candidate_frequencies.tsv) · [3,907 基因 EFS-RA 排名](../../../outputs/02_feature_selection/union_22/aggregation/tables/efs_ra_ranking.tsv)
+筛选稳定性图的右侧展示 VST 均值差、LASSO、Elastic Net 和随机森林的 Bootstrap 入选频率。深色棒棒糖显示四项频率的算术平均。`Mrc1` 的平均入选率为 44.15%，在 3,907 个候选中居首。[九候选入选率图](../../../outputs/02_feature_selection/union_22/figures/03_selection_stability.png) · [逐方法入选率表](../../../outputs/02_feature_selection/union_22/resampling/tables/candidate_frequencies.tsv)
 
 ## 冻结九候选的通路与共表达
 
@@ -92,11 +86,28 @@
 
 ## 候选表冻结规则
 
-[冻结候选表](../../../outputs/02_feature_selection/union_22/aggregation/tables/frozen_candidates.tsv)
+[冻结候选表](../../../outputs/02_feature_selection/union_22/tables/frozen_candidates.tsv)
 
-清单沿用 22 文库并集的均值差排序前八基因，并加入四方法平均 Bootstrap 入选率第一的 `Mrc1`。EFS-RA 排名以全池 3,907 个基因为分母。四列入选率采用 0–1 比例。正相关且 BH q < 0.05 的 ssGSEA 配对决定通路分类。炎症和纤维化两组均有符合条件的配对标为“双通路”。按此规则，八个原候选为“双通路”，`Mrc1` 为“纤维化”。外部验证可直接读取 `基因符号` 和 `基因ID` 两列。
+清单沿用 22 文库并集的均值差排序前八基因，并加入四方法平均 Bootstrap 入选率第一的 `Mrc1`。四列入选率采用 0–1 比例。正相关且 BH q < 0.05 的 ssGSEA 配对决定通路分类。炎症和纤维化两组均有符合条件的配对标为“双通路”。按此规则，八个原候选为“双通路”，`Mrc1` 为“纤维化”。外部验证读取 `基因符号` 和 `基因ID` 两列。
 
 ```text
-SHA-256  7f7254627a79c5db2c664cf073122089d1ee46c9c1b16eec4921b036245fdb5b
+SHA-256  922084963ee9c35b879ed39293aec891ad3097ab54e05244f450107a869cd38f
 ```
+
+## 22 文库并集的图拉普拉斯正则化约束实验
+
+在 `union_22` 固定候选池上引入基于训练集正共表达 $k$-NN 图（`k=15`，`r ≥ 0.5`）的对称归一化图拉普拉斯约束（$\lambda_G \in \{0, 0.25, 0.5, 1, 2, 5, 10\}$），沿用同一套 4 折 × 50 次分层交叉验证与 1,000 次分层 Bootstrap 划分进行评估。
+
+| 方法 | AUROC 均值 ± SD | AUPRC 均值 ± SD | 准确率 均值 ± SD | Bootstrap Jaccard 均值（中位数） |
+|---|---:|---:|---:|---:|
+| LASSO | 0.900 ± 0.171 | 0.818 ± 0.266 | 0.829 ± 0.156 | 0.224 (0.212) |
+| Elastic Net | 0.957 ± 0.108 | 0.915 ± 0.198 | 0.899 ± 0.134 | 0.227 (0.212) |
+| 随机森林 | 0.953 ± 0.132 | 0.918 ± 0.203 | 0.905 ± 0.118 | 0.187 (0.175) |
+| 图正则弹性网络（$\lambda_G = 1$） | **0.972 ± 0.093** | **0.945 ± 0.166** | **0.906 ± 0.133** | **0.229 (0.212)** |
+
+- **判别与稳定性增益**：在默认 $\lambda_G = 1$ 下，200 折交叉验证的 AUROC（0.972）和 AUPRC（0.945）均显著高于原 Elastic Net（配对 Wilcoxon 检验 $P = 0.0012$、$P = 0.0012$）及无图约束 FISTA 基线 $\lambda_G = 0$（$P = 0.023$、$P = 0.0033$）。1,000 次分层 Bootstrap 的 Jaccard 均值在 $\lambda_G = 1$ 处达到峰值 0.229（较 $\lambda_G = 0$ 的 0.218 显著提升，配对 Wilcoxon $P = 2.3 \times 10^{-9}$）；当 $\lambda_G = 10$ 过强时性能与稳定性回落。
+- **图平滑与共表达模块效应**：随 $\lambda_G$ 从 0 增至 10，1,000 次重采样的平均归一化 Dirichlet 能量 $w^\top \mathcal{L} w / \|w\|_2^2$ 由 0.762 单调降至 0.436，前 20 选中基因的共表达子图边密度由 17.4% 增至 25.6%。在 $\lambda_G = 1$ 下，冻结核心基因 `Mrc1` 位居全部 3,907 个候选基因首位（Bootstrap 入选率 64.3%，较原弹性网络提升 +7.9%，200 折 CV 入选率 92.5%），与 `Asic3`（+16.8%）、`Grem1`（+14.6%）、`Ndnf`（+11.3%）、`Htr2a`（+10.4%）、`Adamts3`（+18.5%）和 `Miat`（+9.0%）等共同形成高密度正共表达模块（前 20 基因间共有 113 条 $r \ge 0.5$ 共表达边），而孤立负权重基因 `Mrpl52` 的入选率下降 29.9%。
+
+- [$\lambda_G$ 消融与平滑验证图](../../../outputs/02_feature_selection/union_22/graph_regularization/figures/01_graph_lambda_ablation.png) · [与阶段二基线方法综合对比图](../../../outputs/02_feature_selection/union_22/graph_regularization/figures/02_graph_vs_baselines.png) · [高频基因共表达子网与权重平滑图](../../../outputs/02_feature_selection/union_22/graph_regularization/figures/03_graph_coexpression_module.png)
+- [方法对比汇总](../../../outputs/02_feature_selection/union_22/graph_regularization/tables/method_comparison_summary.tsv) · [CV 消融汇总](../../../outputs/02_feature_selection/union_22/graph_regularization/tables/lambda_sweep_cv_summary.tsv) · [Bootstrap 消融汇总](../../../outputs/02_feature_selection/union_22/graph_regularization/tables/lambda_sweep_bootstrap_summary.tsv) · [图正则基因排序表](../../../outputs/02_feature_selection/union_22/graph_regularization/tables/graph_en_feature_ranking.tsv) · [运行摘要与配对检验](../../../outputs/02_feature_selection/union_22/graph_regularization/reports/graph_regularization_summary.json)
 

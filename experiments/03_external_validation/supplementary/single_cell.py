@@ -41,7 +41,24 @@ from ..config import (
     SINGLE_CELL_LABELS,
     SINGLE_CELL_LIBRARIES as LIBRARIES,
 )
+from ..plot_style import chinese_font_family
 from ..tables import read, save
+
+
+CELL_TYPE_LABELS = {
+    'B cell': 'B 细胞',
+    'DC-like myeloid': '树突状细胞样髓系细胞',
+    'Fibroblast-like': '成纤维细胞样细胞',
+    'Macrophage': '巨噬细胞',
+    'Mixed lymphoid': '混合淋巴细胞',
+    'Monocyte': '单核细胞',
+    'NK cell': '自然杀伤细胞',
+    'Neutrophil': '中性粒细胞',
+    'T cell': 'T 细胞',
+    'Unresolved': '未定类群',
+    'Unresolved myeloid': '未定髓系细胞',
+}
+TIME_LABELS = {'Sham': '假手术', 'D3': '心梗后第 3 天', 'D7': '心梗后第 7 天'}
 
 
 class MatrixKNeighbors(KNeighborsTransformer):
@@ -88,14 +105,24 @@ def load_libraries(output):
 
 def plot_location(embedding, clusters, candidate, dot, output):
     """将 UMAP 坐标、标签和表达统计生成定位图与检出率图。"""
-    categories = dot.Cell_type.unique().tolist()
+    figures = output / 'figures'
+    figures.mkdir(parents=True, exist_ok=True)
+    with plt.rc_context({'font.family': chinese_font_family()}):
+        plot_umap(embedding, clusters, candidate, dot.Cell_type.unique(), figures)
+        plot_detection(dot, figures)
+
+
+def plot_umap(embedding, clusters, candidate, categories, figures):
+    """绘制各细胞类群与候选基因的表达定位。"""
     fig, axes = plt.subplots(2, 5, figsize=(14, 6.4), layout='constrained')
     ax = axes.flat[0]
     for i, label in enumerate(categories):
         keep = clusters.eq(label)
-        ax.scatter(*embedding[keep].T, s=3, color=plt.colormaps['tab20'](i), label=label, linewidths=0)
-    ax.set_title('Marker-based cell labels')
-    ax.legend(fontsize=5.8, markerscale=2, loc='best')
+        ax.scatter(*embedding[keep].T, s=3, color=plt.colormaps['tab20'](i),
+                   label=CELL_TYPE_LABELS[label], linewidths=0)
+    ax.set_title('基于标志基因的细胞注释')
+    ax.legend(fontsize=6.2, markerscale=2, loc='upper center', bbox_to_anchor=(0.5, -0.035),
+              ncols=2, columnspacing=0.75, handletextpad=0.25, frameon=False)
     for ax, gene in zip(axes.flat[1:], GENES):
         values = candidate[gene].to_numpy()
         order = np.argsort(values)
@@ -105,10 +132,13 @@ def plot_location(embedding, clusters, candidate, dot, output):
     for ax in axes.flat:
         ax.set_aspect('equal')
         ax.set_axis_off()
-    fig.suptitle('GSE163465 | Frozen candidate expression on CD45+ cell UMAP')
-    fig.savefig(output / 'figures/single_cell_umap_features.png', dpi=220)
+    fig.suptitle('GSE163465 CD45⁺ 细胞的候选基因表达定位（UMAP）')
+    fig.savefig(figures / 'single_cell_umap_features.png', dpi=220)
     plt.close(fig)
 
+
+def plot_detection(dot, figures):
+    """绘制各细胞类群与文库的检出率和平均表达。"""
     fig, ax = plt.subplots(figsize=(9, 9.5), layout='constrained')
     row_names = list(dot[['Cell_type', 'Time']].drop_duplicates().itertuples(index=False, name=None))
     row_index = {key: i for i, key in enumerate(row_names)}
@@ -127,8 +157,8 @@ def plot_location(embedding, clusters, candidate, dot, output):
         xticks=range(len(GENES)),
         xticklabels=GENES,
         yticks=range(len(row_names)),
-        yticklabels=[f'{cell} | {time}' for cell, time in row_names],
-        title='GSE163465 | Candidate expression by cell label and library',
+        yticklabels=[f'{CELL_TYPE_LABELS[cell]} · {TIME_LABELS[time]}' for cell, time in row_names],
+        title='GSE163465 各细胞类群及文库的候选基因表达',
     )
     ax.set_ylim(len(row_names) - 0.5, -0.5)
     ax.set_xlim(-0.5, len(GENES) - 0.5)
@@ -138,14 +168,22 @@ def plot_location(embedding, clusters, candidate, dot, output):
     legend_dots = [ax.scatter([], [], s=n * 2.1, color='#80959e', label=f'{n}%') for n in (10, 25, 50)]
     ax.legend(
         handles=legend_dots,
-        title='Cells detected',
+        title='表达细胞比例',
         loc='upper left',
         bbox_to_anchor=(1.02, 0.45),
         fontsize=8,
     )
-    fig.colorbar(data, ax=ax, label='Mean log1p(CP10K)', shrink=0.45, anchor=(0, 1))
-    fig.savefig(output / 'figures/single_cell_dotplot.png', dpi=220)
+    fig.colorbar(data, ax=ax, label='平均表达量 log1p(CP10K)', shrink=0.45, anchor=(0, 1))
+    fig.savefig(figures / 'single_cell_dotplot.png', dpi=220)
     plt.close(fig)
+
+
+def redraw(output):
+    """从已保存的坐标与表达统计重新绘图。"""
+    tables = output / 'tables'
+    cells = read(tables / 'sc_umap_candidate_expression.tsv', index_col='Cell_ID')
+    dot = read(tables / 'sc_expression_by_group.tsv')
+    plot_location(cells[['UMAP1', 'UMAP2']].to_numpy(), cells['Cell_type'], cells[GENES], dot, output)
 
 
 def run(output):

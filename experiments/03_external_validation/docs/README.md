@@ -1,6 +1,6 @@
 # 阶段 03 外部队列验证
 
-在两套独立的心梗数据中复核表达与判别表现，并在单细胞数据中描述细胞来源。候选使用阶段 02 冻结的九个 Ensembl ID 与基因符号。 [冻结清单](../../../outputs/02_feature_selection/union_22/aggregation/tables/frozen_candidates.tsv) · [外部队列清洗](cohort_preprocessing.md)
+在两套独立的心梗数据中复核表达与判别表现，并在单细胞数据中描述细胞来源。候选使用阶段 02 冻结的九个 Ensembl ID 与基因符号。 [冻结清单](../../../outputs/02_feature_selection/union_22/tables/frozen_candidates.tsv) · [外部队列清洗](cohort_preprocessing.md)
 
 | 数据 | 主要比较 | 输入与取材 |
 |---|---|---|
@@ -35,6 +35,12 @@ Scanpy 和 Leiden 随项目依赖安装到根目录的 `.venv`。
 
 ```sh
 uv run --locked python experiments/03_external_validation/main.py --steps single-cell summary
+```
+
+从已有表达表和 UMAP 坐标重绘阶段三图件，可运行：
+
+```sh
+uv run --locked python experiments/03_external_validation/main.py --steps visualize single-cell-figures
 ```
 
 [结果和交接文件](results.md)
