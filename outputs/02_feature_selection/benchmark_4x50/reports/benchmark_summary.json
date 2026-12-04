@@ -1,0 +1,107 @@
+{
+  "experiment": "benchmark_4x50_leakage_free_feature_selectors",
+  "candidate_gene_list_exported": false,
+  "elapsed_seconds": 161.521,
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "protocol": {
+    "cohort": "GSE252027 included fibroblast libraries (n=22)",
+    "day_counts": {
+      "0": 4,
+      "1": 4,
+      "3": 2,
+      "7": 4,
+      "14": 4,
+      "28": 4
+    },
+    "positive_class": "Active transition days [3, 7, 14] (n=10)",
+    "negative_class": "Baseline/non-active days [0, 1, 28] (n=12)",
+    "baseline_anchor_day": "D0 in-fold training mean subtraction + training SD scaling (with_mean=False)",
+    "leakage_boundary": "100% end-to-end zero leakage: per-fold training mean effective length, per-sample log2(CPM+1), training-fold expression filter (count>=10 in >=2 train libs), training-fold unsupervised Top-3907 HVG, training-fold D0 centering & scaling, training-fold graph W/L construction, strict Top-8 selection, unified L2 logistic evaluation (C=1.0)",
+    "cv_folds": 4,
+    "cv_repeats": 50,
+    "total_splits": 200,
+    "seed": 252027,
+    "top_k": 8
+  },
+  "hyperparameters": {
+    "LASSO": {
+      "C": 1.0,
+      "l1_ratio": 1.0,
+      "class_weight": "balanced"
+    },
+    "ElasticNet": {
+      "C": 1.0,
+      "l1_ratio": 0.5,
+      "class_weight": "balanced"
+    },
+    "RandomForest": {
+      "n_estimators": 512,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "SVM_RFE": {
+      "C": 1.0,
+      "schedule": "20% drop (>64) -> step 4 (64..24) -> step 1 (24..8)",
+      "class_weight": "balanced"
+    },
+    "Graph_EN": {
+      "C": 1.0,
+      "l1_ratio": 0.5,
+      "lambda_graph": 1.0,
+      "k_neighbors": 15,
+      "min_corr": 0.5,
+      "solver": "Vectorized FISTA with adaptive gradient restart"
+    }
+  },
+  "graph_solver_verification": {
+    "passed": true,
+    "n_samples": 18,
+    "n_features": 36,
+    "graph_edges": 91,
+    "finite_diff_step": 1e-06,
+    "grad_w_rel_error": 2.891378883997594e-10,
+    "grad_b_rel_error": 4.2273296769423905e-11,
+    "fista_iterations": 114,
+    "kkt_active_violation": 3.42772382699863e-09,
+    "kkt_inactive_violation": 0.0,
+    "kkt_intercept_violation": 9.731171146665218e-10,
+    "kkt_max_violation": 3.42772382699863e-09
+  },
+  "nogueira_universe_sensitivity": {
+    "LASSO": {
+      "d_hvg_union": 6030,
+      "phi_hvg_union": 0.3444254755177414,
+      "d_expressed_union": 20268,
+      "phi_expressed_union": 0.34503670499585803
+    },
+    "ElasticNet": {
+      "d_hvg_union": 6030,
+      "phi_hvg_union": 0.34331847922775627,
+      "d_expressed_union": 20268,
+      "phi_expressed_union": 0.3439307408215809
+    },
+    "RandomForest": {
+      "d_hvg_union": 6030,
+      "phi_hvg_union": 0.0456496927513691,
+      "d_expressed_union": 20268,
+      "phi_expressed_union": 0.04653948791340734
+    },
+    "SVM_RFE": {
+      "d_hvg_union": 6030,
+      "phi_hvg_union": 0.27392993905095053,
+      "d_expressed_union": 20268,
+      "phi_expressed_union": 0.27460689553393847
+    },
+    "Graph_EN": {
+      "d_hvg_union": 6030,
+      "phi_hvg_union": 0.36081027855985337,
+      "d_expressed_union": 20268,
+      "phi_expressed_union": 0.3614062315526301
+    }
+  }
+}

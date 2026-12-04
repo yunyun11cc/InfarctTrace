@@ -80,7 +80,7 @@
 
 ### 轨道 3：2025–2026 最新前沿（宽表基础模型大矩阵改良 + 统计 FDR 控制）
 
-- [ ] **5. GOTabPFN: From Feature Ordering to Compact Tokenization for Tabular Foundation Models on High-Dimensional Data** ⭐ *强烈优先精读*
+- [x] **5. GOTabPFN: From Feature Ordering to Compact Tokenization for Tabular Foundation Models on High-Dimensional Data** ⭐ *强烈优先精读*
   - **作者**：Al Zadid Sultan Bin Habib, Md Younus Ahamed, Prashnna Kumar Gyawali, Gianfranco Doretto, Donald A. Adjeroh
   - **出处**：*ICML 2026* · `arXiv:2606.05441`
   - **精读关注点**：
