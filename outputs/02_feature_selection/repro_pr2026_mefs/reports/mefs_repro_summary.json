@@ -1,0 +1,73 @@
+{
+  "experiment": "repro_pr2026_mefs_4x50_leakage_free",
+  "paper": "Xiaojian Ding et al., Multi-level ensemble feature selection for omics data, Pattern Recognition 173 (2026) 112809",
+  "candidate_gene_list_exported": false,
+  "elapsed_wall_seconds": 1343.099,
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "protocol": {
+    "cv_folds": 4,
+    "cv_repeats": 50,
+    "total_splits": 200,
+    "seed": 252027,
+    "top_k": 8,
+    "baseline_reference_dir": "E:\\project\\mi-dna-choice\\outputs\\02_feature_selection\\benchmark_4x50",
+    "leakage_boundary": "100% end-to-end zero leakage: reuses benchmark_4x50 per-fold preprocessing, in-fold Top-300 ANOVA F-score preselection + z-score, ELM random projections (M=100, L=200), CPSC (m1=20), kernel spectral diversity (m2=5), exact 1-by-1 LSKELM-RFE (C=1.0), unified L2 logistic evaluation (C=1.0)."
+  },
+  "hyperparameters": {
+    "preselect_top_n": 300,
+    "elm_hidden_L": 200,
+    "elm_init_M": 100,
+    "cpsc_m1": 20,
+    "kernel_m2": 5,
+    "lskelm_C": 1.0,
+    "dpc_dc_pct_sample": 20.0,
+    "dpc_dc_pct_space": 5.0,
+    "efs_ia_subset_n": 30
+  },
+  "prefilter_top300_diagnostics": {
+    "nogueira_phi": 0.7563760556710253,
+    "nogueira_ci95": [
+      0.7481761518779056,
+      0.7645759594641449
+    ],
+    "pairwise_jaccard_mean": 0.6274544413271362,
+    "distinct_features_across_folds": 942
+  },
+  "mefs_variants_summary": {
+    "PR2026_EFS_RA": {
+      "accuracy": "0.944 ± 0.100",
+      "auroc": "0.988 ± 0.045",
+      "auprc": "0.990 ± 0.040",
+      "macro_f1": "0.939 ± 0.111",
+      "fold_time_sec_mean": 35.341,
+      "mean_abs_corr_top8": 0.8903
+    },
+    "PR2026_EFS_SA": {
+      "accuracy": "0.929 ± 0.106",
+      "auroc": "0.984 ± 0.054",
+      "auprc": "0.985 ± 0.054",
+      "macro_f1": "0.925 ± 0.112",
+      "fold_time_sec_mean": 35.014,
+      "mean_abs_corr_top8": 0.8918
+    },
+    "PR2026_EFS_IA": {
+      "accuracy": "0.949 ± 0.091",
+      "auroc": "0.991 ± 0.041",
+      "auprc": "0.992 ± 0.039",
+      "macro_f1": "0.945 ± 0.099",
+      "fold_time_sec_mean": 34.657,
+      "mean_abs_corr_top8": 0.845
+    }
+  },
+  "kernel_diversity_diagnostics": {
+    "kernel_u_mean_across_folds": 0.14472431930067084,
+    "kernel_u_min_across_folds": 0.13398350738544143,
+    "kernel_u_max_across_folds": 0.1558567961958482,
+    "prep_time_sec_mean": 0.15905298999995465
+  }
+}
