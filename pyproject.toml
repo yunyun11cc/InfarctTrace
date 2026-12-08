@@ -17,4 +17,6 @@ dependencies = [
     "scanpy[leiden]==1.11.5",
     "scikit-learn==1.9.1",
     "scipy==1.17.1",
+    "tabpfn>=10.3.0",
+    "torch>=2.15.0",
 ]
