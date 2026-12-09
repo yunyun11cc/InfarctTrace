@@ -120,7 +120,6 @@ def submitted_library_pca(meta, tpm):
     ax.set(
         xlabel=f'第一主成分（{pca.explained_variance_ratio_[0]:.1%}）',
         ylabel=f'第二主成分（{pca.explained_variance_ratio_[1]:.1%}）',
-        title='图 1  成纤维细胞提交文库的主成分分析',
     )
     ax.legend(ncol=2, fontsize=9)
     fig.supxlabel(
@@ -176,7 +175,6 @@ def timecourse_qc(meta, counts, normalized, vst):
         ax.set_ylabel('log2（计数 + 1）')
         ax.tick_params(axis='x', labelrotation=45)
 
-    fig.suptitle('图 2  主分析文库标准化前后的计数分布', fontsize=14)
     fig.supxlabel('每个箱体对应一个主分析文库。两图采用相同基因，大小因子由 PyDESeq2 估计。')
     fig.savefig(FIGURES / '02_timecourse_normalization.png', dpi=180)
     plt.close(fig)
@@ -195,7 +193,6 @@ def timecourse_qc(meta, counts, normalized, vst):
     ax.set(
         xlabel=f'第一主成分（{pca.explained_variance_ratio_[0]:.1%}）',
         ylabel=f'第二主成分（{pca.explained_variance_ratio_[1]:.1%}）',
-        title='图 3  标准化后成纤维细胞文库的主成分分析',
     )
     ax.legend(ncol=3)
     fig.supxlabel('22 个主分析文库。按 PyDESeq2 VST 方差选取前 500 个基因，颜色表示采样组。')
@@ -249,7 +246,6 @@ def timecourse_heatmap(meta, vst, lrt):
     axes[1].tick_params(axis='x', labelrotation=55)
 
     fig.colorbar(image, ax=axes, shrink=0.84, label='基因行内标准分数')
-    fig.suptitle('图 4  总体时间效应排名前 25 个基因的表达模式', fontsize=14)
     fig.supxlabel('按 Python 总体 LRT 校正后 P 值排序。颜色比较同一基因在不同文库中的 VST 表达。')
     fig.savefig(FIGURES / '04_timecourse_heatmap.png', dpi=180)
     plt.close(fig)
@@ -308,7 +304,6 @@ def timecourse_volcano(wald):
         frameon=False,
     )
 
-    fig.suptitle('图 5  心梗后各时间点相对未损伤对照的差异表达', fontsize=14)
     fig.supxlabel('每点为一个 PyDESeq2 Wald 检验基因。筛选门槛为 |log2FC| ≥ 1 且校正后 P 值 < 0.05。')
     fig.savefig(FIGURES / '05_timecourse_volcano.png', dpi=180)
     plt.close(fig)
@@ -388,7 +383,6 @@ def enrichment_overview():
         ax.set(yticks=range(len(top)), yticklabels=labels, xlabel=value)
         ax.xaxis.set_major_locator(MaxNLocator(nbins=6))
 
-    fig.suptitle('图 6  心梗后第 7 天的功能与通路富集', fontsize=14)
     fig.supxlabel(
         '基于 Python 差异结果。校正后 P 值 < 0.05 的条目中，A、B 各取前 5 项，C 正负方向各取前 3 项。'
     )

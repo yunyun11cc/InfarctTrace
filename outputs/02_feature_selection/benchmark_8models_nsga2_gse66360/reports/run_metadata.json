@@ -1,0 +1,42 @@
+{
+  "experiment": "benchmark_8models_nsga2_gse66360_cuda",
+  "dataset": "GSE66360 (n=99, 49 MI vs 50 Control, 20,848 human genes)",
+  "cuda_device": "cuda (NVIDIA GeForce RTX 3080)",
+  "elapsed_wall_seconds": 694.014,
+  "jobs": 12,
+  "protocol": {
+    "cv_folds": 5,
+    "cv_repeats": 10,
+    "total_splits": 50,
+    "hvg_top_n": 4000,
+    "seed": 66360,
+    "top_k": 8
+  },
+  "consensus_top8_symbols": [
+    "ITLN1",
+    "NR4A2",
+    "CH25H",
+    "CRTAM",
+    "MGP",
+    "CREM",
+    "LOC105378732",
+    "RGS1"
+  ],
+  "consensus_top15_symbols": [
+    "ITLN1",
+    "NR4A2",
+    "CH25H",
+    "CRTAM",
+    "MGP",
+    "CREM",
+    "LOC105378732",
+    "RGS1",
+    "THBD",
+    "NFIL3",
+    "SNORD89",
+    "LOC101927069",
+    "GJB6",
+    "FOSL2",
+    "IL1R2"
+  ]
+}

@@ -54,7 +54,6 @@ def boxplot(cohort, x, meta, scale, tests, output):
         p = tests.loc[tests.Gene.eq(gene) & tests.Primary, 'P'].iat[0]
         ax.set_title(f'{gene}   第 7 天 P = {p:.3g}', fontsize=10)
         ax.tick_params(axis='x', labelsize=8)
-    fig.suptitle(f'{cohort} 候选基因在各采样时间的表达')
     fig.supylabel(SCALE_LABELS[scale])
     fig.savefig(output / 'figures' / f'{cohort}_expression.png', dpi=200)
     plt.close(fig)
@@ -71,15 +70,9 @@ def plot_expression_auc(scores_by_cohort, metrics, output):
         'ytick.color': ink,
     }
     with plt.rc_context(style):
-        fig = plt.figure(figsize=(14, 10), facecolor='white')
+        fig = plt.figure(figsize=(14, 9.5), facecolor='white')
         grid = fig.add_gridspec(
-            3, 3, left=0.055, right=0.98, top=0.90, bottom=0.085, wspace=0.31, hspace=0.32
-        )
-        fig.suptitle(
-            '九个候选基因的外部表达验证',
-            y=0.971,
-            fontsize=24,
-            fontweight='bold',
+            3, 3, left=0.055, right=0.98, top=0.96, bottom=0.085, wspace=0.31, hspace=0.32
         )
         for cell, gene in zip(grid, GENES):
             inner = cell.subgridspec(2, 2, height_ratios=[0.19, 1], hspace=0.20, wspace=0.42)
@@ -159,9 +152,8 @@ def plot_correlation_dots(tables, name, output):
     labels = [PATHWAY_LABELS[target] for target in targets] if is_pathway else targets
     title = '候选基因与 ssGSEA 通路活性的相关性' if is_pathway else '候选基因与经典标志物的共表达'
     with plt.rc_context({'text.color': ink, 'xtick.color': ink, 'ytick.color': ink}):
-        fig, axes = plt.subplots(1, 2, figsize=(12, 6.6), sharey=True, facecolor='white')
-        fig.subplots_adjust(left=0.125, right=0.96, bottom=0.19, top=0.80, wspace=0.18)
-        fig.text(0.125, 0.94, title, fontsize=20, fontweight='bold')
+        fig, axes = plt.subplots(1, 2, figsize=(12, 6.1), sharey=True, facecolor='white')
+        fig.subplots_adjust(left=0.125, right=0.96, bottom=0.19, top=0.90, wspace=0.18)
         for ax, table in zip(axes, tables):
             rho = (
                 table.pivot(index='Gene', columns='Target', values='Spearman_rho')

@@ -52,16 +52,8 @@ def _draw_performance_figure(fold_df: pd.DataFrame, perf_df: pd.DataFrame, figur
     colors = [METHOD_COLORS[m] for m in METHODS]
     y_pos = np.arange(len(METHODS))
 
-    fig = plt.figure(figsize=(14.2, 5.9))
-    fig.text(
-        0.045,
-        0.94,
-        f'5 种主流特征选择器无泄露基准对比：分类性能评估（{n_splits} 折，严格 Top-{TOP_K} + 统一下游 L2 逻辑回归）',
-        fontsize=14.2,
-        fontweight='bold',
-        color=INK,
-    )
-    grid = fig.add_gridspec(1, 3, left=0.085, right=0.975, top=0.77, bottom=0.15, wspace=0.36)
+    fig = plt.figure(figsize=(14.2, 5.4))
+    grid = fig.add_gridspec(1, 3, left=0.085, right=0.975, top=0.88, bottom=0.16, wspace=0.36)
     ax_auc = fig.add_subplot(grid[0, 0])
     ax_acc = fig.add_subplot(grid[0, 1])
     ax_bar = fig.add_subplot(grid[0, 2])
@@ -194,16 +186,8 @@ def _draw_stability_figure(stab_df: pd.DataFrame, jaccard_df: pd.DataFrame, figu
     colors = [METHOD_COLORS[m] for m in METHODS]
     y_pos = np.arange(len(METHODS))
 
-    fig = plt.figure(figsize=(14.4, 6.0))
-    fig.text(
-        0.045,
-        0.94,
-        f'原始高维小样本矩阵下特征选择器的跨折稳定性痛点诊断（{n_splits} 折，Top-{TOP_K} 子集）',
-        fontsize=14.2,
-        fontweight='bold',
-        color=INK,
-    )
-    grid = fig.add_gridspec(1, 3, left=0.085, right=0.975, top=0.76, bottom=0.15, wspace=0.38)
+    fig = plt.figure(figsize=(14.4, 5.5))
+    grid = fig.add_gridspec(1, 3, left=0.085, right=0.975, top=0.88, bottom=0.16, wspace=0.38)
     ax_nog = fig.add_subplot(grid[0, 0])
     ax_jac = fig.add_subplot(grid[0, 1])
     ax_div = fig.add_subplot(grid[0, 2])
@@ -360,23 +344,8 @@ def _draw_tradeoff_figure(perf_df: pd.DataFrame, stab_df: pd.DataFrame, figures_
     merged = perf_df.merge(stab_df, on=['Method', 'Method_Label'])
     n_splits = int(merged['N_Folds'].iloc[0])
 
-    fig, ax = plt.subplots(figsize=(8.2, 5.7))
-    fig.subplots_adjust(left=0.11, right=0.95, top=0.82, bottom=0.14)
-    fig.text(
-        0.11,
-        0.92,
-        '特征选择器“判别性能—跨折稳定性”权衡诊断图',
-        fontsize=14,
-        fontweight='bold',
-        color=INK,
-    )
-    fig.text(
-        0.11,
-        0.875,
-        f'横轴为 Nogueira 稳定性指数（95% CI），纵轴为 {n_splits} 折测试集 AUROC（均值 ± SE）',
-        fontsize=9.0,
-        color=GRAY,
-    )
+    fig, ax = plt.subplots(figsize=(8.2, 5.2))
+    fig.subplots_adjust(left=0.11, right=0.95, top=0.94, bottom=0.14)
 
     ax.axvspan(0.0, 0.40, color='#F9E6E4', alpha=0.28, zorder=0)
     ax.axvspan(0.40, 0.75, color='#FDF3DF', alpha=0.22, zorder=0)

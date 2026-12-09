@@ -1,0 +1,26 @@
+{
+  "dataset": "GSE66360",
+  "platform": "GPL570",
+  "processed_at_utc": "2026-12-09T11:54:53.747865+00:00",
+  "n_samples": 99,
+  "n_positive_mi": 49,
+  "n_negative_control": 50,
+  "cohort_counts": {
+    "DISCOVERY|Control": 22,
+    "DISCOVERY|Myocardial Infarction": 21,
+    "VALIDATION|Control": 28,
+    "VALIDATION|Myocardial Infarction": 28
+  },
+  "n_probes_raw": 54675,
+  "n_probes_mapped_unique_symbol": 42904,
+  "n_genes_aggregated": 20848,
+  "aggregation_method": "sample_wise_median_by_gene_symbol",
+  "nan_count": 0,
+  "value_quantiles": {
+    "min": 1.57911155310276,
+    "q25": 4.653888558766714,
+    "median": 5.97034325138206,
+    "q75": 7.593187233611878,
+    "max": 14.5145922420642
+  }
+}

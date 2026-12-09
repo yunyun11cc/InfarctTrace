@@ -1,0 +1,129 @@
+{
+  "experiment": "benchmark_8models_nsga2_consensus_gene_export",
+  "elapsed_wall_seconds": 689.298,
+  "jobs": 16,
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "protocol": {
+    "cohort": "GSE252027 included fibroblast libraries (n=22)",
+    "cv_folds": 4,
+    "cv_repeats": 50,
+    "total_splits": 200,
+    "seed": 252027,
+    "top_k": 8,
+    "unified_eval_classifier": "L2 LogisticRegression (C=1.0, class_weight=balanced)",
+    "methods": [
+      "LASSO",
+      "ElasticNet",
+      "RandomForest",
+      "SVM_RFE",
+      "Graph_EN",
+      "PR2026_EFS_IA",
+      "GOTabPFN_Top8_Loading",
+      "AG_NSGA_II"
+    ]
+  },
+  "ag_nsga2_hyperparameters": {
+    "ag_n_clusters": 250,
+    "ag_linkage_method": "average",
+    "ag_distance": "1 - |Pearson r| on in-fold x_train",
+    "ag_cluster_representative": "max in-fold univariate ANOVA F-score per cluster",
+    "max_genes": 8,
+    "pop_size": 72,
+    "n_gen": 40,
+    "crossover_prob": 0.9,
+    "mutation_prob": 0.35,
+    "inner_cv_folds": 4,
+    "inner_cv_repeats": 3,
+    "inner_l2_c": 1.0,
+    "objective_1": "inner_cv_binary_cross_entropy_logloss (L2 LogisticRegression C=1.0)",
+    "objective_2": "selected_gene_count |S|",
+    "pareto_selection_rule": "min objective_1, tie-break min |S|, tie-break lexicographical index"
+  },
+  "ag_nsga2_summary": {
+    "mean_selected_k": 8.0,
+    "sd_selected_k": 0.0,
+    "min_selected_k": 8,
+    "max_selected_k": 8,
+    "mean_fold_time_sec": 7.497665328500225,
+    "sd_fold_time_sec": 1.138517901400109,
+    "mean_ag_time_sec": 1.1290909139998258,
+    "mean_nsga2_time_sec": 6.368572767000078,
+    "mean_pareto_front_size": 8.0
+  },
+  "replay_verification_against_saved": {
+    "LASSO": {
+      "max_abs_diff_Accuracy": 3.333333387089965e-09,
+      "max_abs_diff_AUROC": 3.333333387089965e-09,
+      "max_abs_diff_AUPRC": 4.444444368090217e-09,
+      "max_abs_diff_Macro_F1": 4.285714283458475e-09
+    },
+    "ElasticNet": {
+      "max_abs_diff_Accuracy": 3.333333387089965e-09,
+      "max_abs_diff_AUROC": 3.333333387089965e-09,
+      "max_abs_diff_AUPRC": 4.444444368090217e-09,
+      "max_abs_diff_Macro_F1": 4.285714283458475e-09
+    },
+    "RandomForest": {
+      "max_abs_diff_Accuracy": 3.333333387089965e-09,
+      "max_abs_diff_AUROC": 3.333333387089965e-09,
+      "max_abs_diff_AUPRC": 3.3333334981122675e-09,
+      "max_abs_diff_Macro_F1": 3.3333332760676626e-09
+    },
+    "SVM_RFE": {
+      "max_abs_diff_Accuracy": 3.333333387089965e-09,
+      "max_abs_diff_AUROC": 3.333333387089965e-09,
+      "max_abs_diff_AUPRC": 3.3333334981122675e-09,
+      "max_abs_diff_Macro_F1": 3.3333332760676626e-09
+    },
+    "Graph_EN": {
+      "max_abs_diff_Accuracy": 3.333333387089965e-09,
+      "max_abs_diff_AUROC": 3.333333387089965e-09,
+      "max_abs_diff_AUPRC": 3.3333334981122675e-09,
+      "max_abs_diff_Macro_F1": 4.285714283458475e-09
+    },
+    "PR2026_EFS_IA": {
+      "max_abs_diff_Accuracy": 3.333333387089965e-09,
+      "max_abs_diff_AUROC": 3.333333387089965e-09,
+      "max_abs_diff_AUPRC": 4.444444368090217e-09,
+      "max_abs_diff_Macro_F1": 3.333333387089965e-09
+    },
+    "GOTabPFN_Top8_Loading": {
+      "max_abs_diff_Accuracy": 0.19999999999999996,
+      "max_abs_diff_AUROC": 0.33333333333333326,
+      "max_abs_diff_AUPRC": 0.24444444444444446,
+      "max_abs_diff_Macro_F1": 0.23809523809523814
+    }
+  },
+  "consensus_top8_symbols": [
+    "Mfap2",
+    "Col1a1",
+    "Sparc",
+    "Fbn2",
+    "Rhod",
+    "Wfdc18",
+    "Cse1l",
+    "Sox4"
+  ],
+  "consensus_top15_symbols": [
+    "Mfap2",
+    "Col1a1",
+    "Sparc",
+    "Fbn2",
+    "Rhod",
+    "Wfdc18",
+    "Cse1l",
+    "Sox4",
+    "C7",
+    "P4ha3",
+    "Lrat",
+    "Rps6ka1",
+    "Prnd",
+    "Lrrc15",
+    "Cdh2"
+  ]
+}

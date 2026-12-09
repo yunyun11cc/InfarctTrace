@@ -99,11 +99,9 @@ def configure_intersection_style():
     )
 
 
-def union_figure(height, title):
-    """建立带主标题的并集图画布。"""
-    fig = plt.figure(figsize=(10.6, height))
-    fig.text(0.135, 0.95, title, fontsize=19, fontweight='bold', color=INK)
-    return fig
+def union_figure(height, title=''):
+    """建立并集图画布（遵循论文制图规范，不绘制顶部大标题）。"""
+    return plt.figure(figsize=(10.6, height))
 
 
 def union_axes(ax, grid_axis):

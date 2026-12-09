@@ -110,10 +110,8 @@ def as_rows(genes, features, statistics):
 def plot_correlations(genes, pathways, rho, p, figure_path):
     """绘制前八基因的通路相关性点阵，标注双侧置换原始 P 值。"""
     configure_panel_style()
-    fig, ax = plt.subplots(figsize=(10.6, 6.7))
-    fig.subplots_adjust(left=0.135, right=0.95, bottom=0.225, top=0.815)
-    fig.text(0.135, 0.944, '前八候选基因表达与 ssGSEA 通路得分的相关性',
-             fontsize=17, fontweight='bold')
+    fig, ax = plt.subplots(figsize=(10.6, 6.2))
+    fig.subplots_adjust(left=0.135, right=0.95, bottom=0.225, top=0.92)
     labels = [PATHWAY_LABELS[pathway_id] for pathway_id in pathways.index]
     dots = draw_correlation_dots(
         ax, genes, labels, rho, p, pathways['Group'].eq('Inflammation').sum()

@@ -1,0 +1,60 @@
+{
+  "updated_at_utc": "2026-12-09T11:53:21.888776+00:00",
+  "results": [
+    {
+      "dataset": "GSE59867",
+      "path": "datasets/hdlss_benchmarks/GSE59867/annotation/GPL6244.annot.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6244/annot/GPL6244.annot.gz",
+      "role": "platform_annotation",
+      "bytes": 7193437,
+      "sha256": "99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc",
+      "status": "downloaded"
+    },
+    {
+      "dataset": "GSE59867",
+      "path": "datasets/hdlss_benchmarks/GSE59867/original/GSE59867_series_matrix.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE59nnn/GSE59867/matrix/GSE59867_series_matrix.txt.gz",
+      "role": "series_matrix",
+      "bytes": 46664028,
+      "sha256": "0f90638ce4e8b2e33b4ee2cf8c364164ca3e538155c9b2e8e56cd0ebc69986a5",
+      "status": "downloaded"
+    },
+    {
+      "dataset": "GSE66360",
+      "path": "datasets/hdlss_benchmarks/GSE66360/annotation/GPL570.annot.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz",
+      "role": "platform_annotation",
+      "bytes": 8471521,
+      "sha256": "d7cd44352127b1e34f3a720ebea86093ef255a38f1612a85a2962b71bde8f394",
+      "status": "downloaded"
+    },
+    {
+      "dataset": "GSE66360",
+      "path": "datasets/hdlss_benchmarks/GSE66360/original/GSE66360_series_matrix.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE66nnn/GSE66360/matrix/GSE66360_series_matrix.txt.gz",
+      "role": "series_matrix",
+      "bytes": 43095579,
+      "sha256": "fdd9d173ec74479da90db01dd720d9f7e6cf7500614ec47646fa8583139edbc6",
+      "status": "downloaded"
+    },
+    {
+      "dataset": "Prostate",
+      "path": "datasets/hdlss_benchmarks/Prostate/original/Prostate_openml_45099.arff",
+      "source_url": "https://openml.org/data/v1/download/22112160/Prostate.arff",
+      "role": "openml_arff",
+      "bytes": 6579540,
+      "sha256": "0ca58ae7f9bf54fa24151f4cf4bb7c07b898c83f76220cc823ce952b73ee66f7",
+      "status": "downloaded"
+    },
+    {
+      "dataset": "SMK_CAN_187",
+      "path": "datasets/hdlss_benchmarks/SMK_CAN_187/original/SMK_openml_45100.arff",
+      "source_url": "https://openml.org/data/v1/download/22112161/SMK.arff",
+      "role": "openml_arff",
+      "bytes": 22580708,
+      "sha256": "4185d73516e8c6e32c7be337fed8247a6e3ef378f02ccd0476b49a6f67034abc",
+      "status": "downloaded"
+    }
+  ],
+  "failures": []
+}

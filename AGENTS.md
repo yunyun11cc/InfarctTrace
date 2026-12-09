@@ -4,6 +4,8 @@
 
 - 使用仓库根目录的 uv 项目和 `.venv`。依赖由 `pyproject.toml` 与 `uv.lock` 管理，按 `.python-version` 选择 Python。
 - 从仓库根目录运行 `uv sync --locked` 和 `uv run --locked python experiments/<阶段>/main.py`。通过各阶段的 `--steps` 选择复跑范围。
+- 运行 PyTorch、TabPFN 或其他支持硬件加速的实验与基准测试时，按系统自动选择加速设备并合理控制多进程/并发数，避免显存/内存溢出：Windows 环境下优先启用 **CUDA**（本机配备 NVIDIA RTX 3080，不可用时回退 `cpu`），macOS 环境下自动选择最优可用设备（如 `mps` 或 `cpu`）。
+- 运行耗时实验、基准测试或长任务时，应拉起可见的外部终端窗口并实时刷新打印执行进度（如 `flush=True` 或进度条）供用户直观查看：Windows 环境下启动 **PowerShell 7（`pwsh`）**，macOS 环境下启动 **Ghostty**。
 
 ## 实验与产物
 
@@ -11,6 +13,7 @@
 - `outputs/` 的一级目录与实际产生产物的实验阶段同名。阶段内按工作流归档，使用 `matrices/`、`tables/`、`figures/`、`reports/` 表达产物类型。
 - 阶段 01 使用 `01_preprocessing_differential/`。阶段 02 使用 `02_feature_selection/<mode>/`，在对应模式下组织方法结果、重采样和生物学互证。阶段 03 使用 `03_external_validation/`，将队列清洗、表达与 ROC 评估、单细胞分析和跨队列汇总分别归档。
 - `outputs/` 保存当前工程可追溯的矩阵、分析表、程序绘制的科研图和运行报告。组会展示、手工排版、重复图表以及已停用的产物通过 Git 历史查阅。实验说明和结果解读放在 `experiments/<阶段>/docs/`。
+- 程序绘制的结果图遵循科研论文制图规范：**不要添加图面最顶部的大标题（`suptitle` 或单图顶部总标题）**，仅保留清晰易懂的坐标轴标签、图例、数值标注及必要的多面板子图区分标识即可。
 - 用阶段配置确定默认输出位置与跨阶段输入。移动产物时同步更新生产者、消费者、命令、索引和来源记录。临时复跑使用入口的输出覆盖参数或工作区外的临时目录。
 
 ## 验证

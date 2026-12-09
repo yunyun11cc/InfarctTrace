@@ -1,0 +1,31 @@
+{
+  "dataset": "GSE66360",
+  "completed_at_utc": "2026-12-09T12:21:30.676867+00:00",
+  "n_samples": 99,
+  "n_genes_total": 20848,
+  "hvg_top_n_per_fold": 4000,
+  "candidate_universe_d": 5521,
+  "cv_protocol": "5-fold x 10 repeats (50 folds)",
+  "train_size_per_fold": "79-80",
+  "total_wall_time_sec": 306.2833473999999,
+  "golr_k_requested": 3,
+  "golr_min_cluster_size": 6,
+  "anova_top300_preselect_stability": null,
+  "gotabpfn_frontend_stability": {
+    "n_pairs_evaluated": 200,
+    "shared_hvg_mean": 3560.935,
+    "golr_abs_spearman_mean": 0.5516557281108091,
+    "golr_abs_spearman_sd": 0.06239991129455817,
+    "golr_neighbor_le5_rate": 0.003716252383835259,
+    "golr_neighbor_le10_rate": 0.007459899381435499,
+    "nsc_ari_mean": 0.004190196577341809,
+    "nsc_ari_sd": 0.0016209098555747526,
+    "d_hat_pca_min": 69,
+    "d_hat_pca_max": 72,
+    "d_hat_pca_mean": 70.6,
+    "m_tokens_min": 138,
+    "m_tokens_max": 144,
+    "m_tokens_mean": 141.2,
+    "golr_fallback_rate": 0.04
+  }
+}

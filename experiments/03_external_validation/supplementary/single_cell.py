@@ -132,7 +132,6 @@ def plot_umap(embedding, clusters, candidate, categories, figures):
     for ax in axes.flat:
         ax.set_aspect('equal')
         ax.set_axis_off()
-    fig.suptitle('GSE163465 CD45⁺ 细胞的候选基因表达定位（UMAP）')
     fig.savefig(figures / 'single_cell_umap_features.png', dpi=220)
     plt.close(fig)
 

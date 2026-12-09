@@ -46,23 +46,8 @@ def _draw_tradeoff_figure(perf_df: pd.DataFrame, stab_df: pd.DataFrame, figures_
     eval_a = perf_df.loc[perf_df['Source'].eq('ICML2026_GOTabPFN_EvalA')].copy()
     n_folds_gotab = int(merged.loc[merged['Source'].eq('ICML2026_GOTabPFN_EvalB'), 'N_Folds'].iloc[0])
 
-    fig, axes = plt.subplots(1, 2, figsize=(14.0, 6.0))
-    fig.subplots_adjust(left=0.07, right=0.97, top=0.80, bottom=0.14, wspace=0.26)
-    fig.suptitle(
-        f'全方法性能–稳定性权衡对比：5 基线 vs PR 2026 MEFS vs ICML 2026 GOTabPFN（Top-{TOP_K}，4×50 零泄露考场）',
-        fontsize=13.0,
-        fontweight='bold',
-        color=INK,
-        y=0.94,
-    )
-    fig.text(
-        0.5,
-        0.875,
-        f'散点为 Top-{TOP_K} 原始基因筛选方法（GOTabPFN 反推 {n_folds_gotab} 折）；水平虚线为评测 A（GOTabPFN 压缩 Token 分类）性能参考',
-        ha='center',
-        fontsize=9.3,
-        color=GRAY,
-    )
+    fig, axes = plt.subplots(1, 2, figsize=(14.0, 5.4))
+    fig.subplots_adjust(left=0.07, right=0.97, top=0.90, bottom=0.15, wspace=0.26)
 
     panels = [
         (axes[0], 'Accuracy_Mean', 'Accuracy_SD', 'A   Nogueira 稳定性 vs 测试折准确率', '测试折准确率（Accuracy，均值 ± SD）'),
@@ -193,23 +178,8 @@ def _draw_stability_bar_figure(stab_df: pd.DataFrame, figures_dir: Path):
     df = stab_df.sort_values('Nogueira_Stability', ascending=True).reset_index(drop=True)
     y_pos = np.arange(len(df))
 
-    fig, axes = plt.subplots(1, 2, figsize=(14.0, 5.8), sharey=True)
-    fig.subplots_adjust(left=0.22, right=0.96, top=0.80, bottom=0.14, wspace=0.16)
-    fig.suptitle(
-        f'全方法跨折特征选择稳定性对比：Nogueira 指数与两两 Jaccard（Top-{TOP_K}，4×50 零泄露考场）',
-        fontsize=13.0,
-        fontweight='bold',
-        color=INK,
-        y=0.94,
-    )
-    fig.text(
-        0.5,
-        0.875,
-        '按 Nogueira 稳定性由高到低排序；虚线标示经验中等稳定门槛（0.40）',
-        ha='center',
-        fontsize=9.3,
-        color=GRAY,
-    )
+    fig, axes = plt.subplots(1, 2, figsize=(14.0, 5.2), sharey=True)
+    fig.subplots_adjust(left=0.22, right=0.96, top=0.90, bottom=0.15, wspace=0.16)
 
     colors = [ALL_METHOD_COLORS.get(m, '#333333') for m in df['Method']]
     labels = [ALL_METHOD_LABELS.get(m, lbl) for m, lbl in zip(df['Method'], df['Method_Label'])]

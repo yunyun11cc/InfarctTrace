@@ -531,17 +531,9 @@ def _draw_lambda_ablation(cv_summary, boot_summary, summary):
     default_idx = int(np.argmin(np.abs(lambdas - GRAPH_LAMBDA_DEFAULT)))
     n_splits = summary['cv_splits']
 
-    fig = plt.figure(figsize=(13.2, 5.1))
-    fig.text(
-        0.055,
-        0.935,
-        '图拉普拉斯正则化强度（λG）消融实验与网络平滑验证',
-        fontsize=16,
-        fontweight='bold',
-        color=INK,
-    )
+    fig = plt.figure(figsize=(13.2, 4.7))
     grid = fig.add_gridspec(
-        1, 3, left=0.055, right=0.955, top=0.80, bottom=0.19, wspace=0.32
+        1, 3, left=0.055, right=0.955, top=0.89, bottom=0.20, wspace=0.32
     )
     ax_cv = fig.add_subplot(grid[0, 0])
     ax_boot = fig.add_subplot(grid[0, 1])
@@ -679,21 +671,13 @@ def _draw_lambda_ablation(cv_summary, boot_summary, summary):
 
 def _draw_vs_baselines(comparison, base_boot_j, graph_boot_j, gene_table):
     """图 2：图正则弹性网络与阶段二基线方法的综合性能、稳定性及高频基因对照。"""
-    fig = plt.figure(figsize=(13.0, 7.6))
-    fig.text(
-        0.055,
-        0.945,
-        '图正则化弹性网络与阶段二基线方法综合对比',
-        fontsize=17,
-        fontweight='bold',
-        color=INK,
-    )
+    fig = plt.figure(figsize=(13.0, 7.1))
     grid = fig.add_gridspec(
         2,
         2,
         left=0.085,
         right=0.965,
-        top=0.855,
+        top=0.93,
         bottom=0.115,
         width_ratios=(1.08, 1.0),
         height_ratios=(1.0, 1.15),
@@ -936,17 +920,9 @@ def _draw_coexpression_module(selection_dir, gene_table, summary):
     pos_mat = np.where(corr_mat >= GRAPH_MIN_CORR, corr_mat, 0.0)
     pos, angles = _circular_module_layout(pos_mat, coef_g)
 
-    fig = plt.figure(figsize=(12.8, 5.9))
-    fig.text(
-        0.05,
-        0.935,
-        '图正则弹性网络高频基因的共表达模块与系数平滑效应',
-        fontsize=16,
-        fontweight='bold',
-        color=INK,
-    )
+    fig = plt.figure(figsize=(12.8, 5.5))
     grid = fig.add_gridspec(
-        1, 2, left=0.045, right=0.965, top=0.835, bottom=0.19, width_ratios=(1.12, 1.0), wspace=0.22
+        1, 2, left=0.045, right=0.965, top=0.91, bottom=0.19, width_ratios=(1.12, 1.0), wspace=0.22
     )
     ax_net = fig.add_subplot(grid[0, 0])
     ax_coef = fig.add_subplot(grid[0, 1])

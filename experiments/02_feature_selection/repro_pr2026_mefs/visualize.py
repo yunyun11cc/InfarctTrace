@@ -45,23 +45,8 @@ def _draw_tradeoff_figure(perf_df: pd.DataFrame, stab_df: pd.DataFrame, figures_
     merged = perf_df.merge(stab_df, on=['Method', 'Method_Label', 'Source'], suffixes=('', '_stab'))
     n_folds_mefs = int(merged.loc[merged['Source'].eq('PR2026_MEFS'), 'N_Folds'].iloc[0])
 
-    fig, axes = plt.subplots(1, 2, figsize=(13.2, 5.6))
-    fig.subplots_adjust(left=0.075, right=0.97, top=0.80, bottom=0.14, wspace=0.25)
-    fig.suptitle(
-        f'PR 2026 MEFS 与 5 种基线特征选择器：性能–稳定性权衡对比（Top-{TOP_K}，4×50 零泄露考场）',
-        fontsize=13.5,
-        fontweight='bold',
-        color=INK,
-        y=0.94,
-    )
-    fig.text(
-        0.5,
-        0.875,
-        f'基线结果来自 benchmark_4x50（200 折），PR 2026 MEFS（{n_folds_mefs} 折）采用完全一致的折内预处理与下游 L2 逻辑回归',
-        ha='center',
-        fontsize=9.5,
-        color=GRAY,
-    )
+    fig, axes = plt.subplots(1, 2, figsize=(13.2, 5.1))
+    fig.subplots_adjust(left=0.075, right=0.97, top=0.90, bottom=0.15, wspace=0.25)
 
     panels = [
         (axes[0], 'Accuracy_Mean', 'Accuracy_SD', 'A   Nogueira 稳定性 vs 测试折准确率', '测试折准确率（Accuracy，均值 ± SD）'),
@@ -179,23 +164,8 @@ def _draw_nogueira_ci_figure(stab_df: pd.DataFrame, figures_dir: Path):
     labels = [ALL_METHOD_LABELS.get(m, l) for m, l in zip(df['Method'], df['Method_Label'])]
     colors = [ALL_METHOD_COLORS.get(m, '#333333') for m in df['Method']]
 
-    fig, (ax_nog, ax_jac) = plt.subplots(1, 2, figsize=(13.8, 5.4), sharey=True)
-    fig.subplots_adjust(left=0.13, right=0.96, top=0.80, bottom=0.14, wspace=0.22)
-    fig.suptitle(
-        f'跨折特征选择稳定性定量对比：Nogueira 指数（95% CI）与两两 Jaccard 重合度（Top-{TOP_K}）',
-        fontsize=13.5,
-        fontweight='bold',
-        color=INK,
-        y=0.94,
-    )
-    fig.text(
-        0.5,
-        0.875,
-        '按 Nogueira 稳定性降序排列；右侧标注相对于 Graph-EN 的双侧渐近 Z 检验 P 值（菱形为 PR 2026 MEFS 变体）',
-        ha='center',
-        fontsize=9.3,
-        color=GRAY,
-    )
+    fig, (ax_nog, ax_jac) = plt.subplots(1, 2, figsize=(13.8, 4.9), sharey=True)
+    fig.subplots_adjust(left=0.13, right=0.96, top=0.90, bottom=0.15, wspace=0.22)
 
     # 面板 A：Nogueira 稳定性与 95% CI
     ax_nog.set_axisbelow(True)

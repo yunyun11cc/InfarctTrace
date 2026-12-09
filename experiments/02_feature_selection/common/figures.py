@@ -201,17 +201,8 @@ def plot_expression_trajectories(genes, vst, days):
     low = np.floor(expression.min().min() - 0.15)
     high = np.ceil(expression.max().max() + 0.15)
 
-    fig, panels = plt.subplots(3, 3, figsize=(11, 8.8), sharex=True, sharey=True, facecolor='white')
-    fig.subplots_adjust(left=0.10, right=0.98, bottom=0.13, top=0.865, wspace=0.21, hspace=0.49)
-    fig.suptitle(
-        '候选基因的表达轨迹',
-        x=0.10,
-        y=0.955,
-        ha='left',
-        fontsize=19,
-        fontweight='bold',
-        color=INK,
-    )
+    fig, panels = plt.subplots(3, 3, figsize=(11, 8.4), sharex=True, sharey=True, facecolor='white')
+    fig.subplots_adjust(left=0.10, right=0.98, bottom=0.13, top=0.93, wspace=0.21, hspace=0.49)
     for index, (gene_id, gene) in enumerate(genes['基因符号'].items()):
         row, column = divmod(index, 3)
         ax = panels[row, column]
@@ -502,7 +493,6 @@ def plot_candidate_pool(ranking, wald, use_union=False):
     pool = '并集' if use_union else '交集'
     scatter.set(xlabel='D3 对 D0 的 log₂FC', ylabel='D7 对 D0 的 log₂FC', title=f'B  {pool}内的效应方向')
     scatter.legend(loc='lower right', fontsize=8, frameon=True, facecolor='white', framealpha=0.93)
-    fig.suptitle(f'D3 与 D7 相对 D0 的差异基因{pool}共有 {len(ranking):,} 个基因', fontweight='bold')
     return fig
 
 
@@ -540,7 +530,6 @@ def plot_stability(summary):
     for ax in (overlap, sizes):
         ax.grid(axis='x', color=LIGHT, linewidth=0.7)
         ax.tick_params(axis='y', length=0)
-    fig.suptitle('八种文库扰动下的特征筛选稳定性', fontweight='bold')
     fig.supxlabel(f'每点对应一组文库扰动。虚线为目标 {target} 个，边界同分的基因一并入选。', fontsize=10)
     return fig
 
@@ -636,12 +625,6 @@ def plot_resampling(output):
         ax.set_axisbelow(True)
         ax.spines[['top', 'right']].set_visible(False)
         ax.tick_params(labelsize=9)
-    count = summary['bootstrap_repeats']
-    fig.suptitle(
-        f'{count:,} 次分层自助重采样的筛选稳定性',
-        fontsize=16,
-        fontweight='bold',
-    )
     fig.supxlabel(
         '每次分别有放回地抽取 4 份 D7 文库和 18 份非 D7 文库。\n'
         '保留边界处的并列基因，入选概率取四种方法的均值。',
