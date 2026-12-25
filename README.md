@@ -1,120 +1,84 @@
 # InfarctTrace
 
-InfarctTrace 以小鼠心肌梗死后心脏成纤维细胞时序转录组 **GSE252027**（$n = 22$）为发现队列，围绕**高维小样本（HDLSS）特征选择稳定性优化**与**心梗后炎症向纤维化转变关键基因筛选**开展研究。独立成纤维细胞芯片 **GSE111059**、全心组织 RNA-seq **GSE236374** 与单细胞数据 **GSE163465** 用于跨队列表达复核和细胞定位，计算分析交付稳健筛选方法、候选排序及多维表达证据，后续湿实验验证由医学合作方完成。
+**《面向高维小样本组学数据的稳定特征选择方法研究》**
 
-## 从数据到结果
+当前在准备开题答辩。研究目标是提出并验证更稳定的特征选择方法。心肌梗死是应用场景，课题组向院方提供候选关键基因、排序和证据，院方负责后续湿实验。稳定入选本身不能证明干预作用。
 
-1. [下载数据](scripts/README.md) — 配置环境，运行下载脚本并校验源文件。
-2. [数据说明](datasets/README.md) — 了解数据来源、采样分组、文件格式和分析注释。
-3. [实验总览](experiments/README.md) — 查看各阶段的输入、交付物、执行状态和后续计划。
-4. [输出索引](docs/outputs.md) — 按实验查找矩阵、统计表、图片与报告。
-5. [课题规划与痛点剖析](docs/idea.md) · [HDLSS 精读清单](docs/hdlss-reading-list.md) — 查看高维小样本理论分析、前沿文献与后续算法优化路线。
+[研究协议与决策](docs/research-ssot.md) · [本机数据清单](datasets/README.md) · [候选队列与评测计划](docs/dataset-expansion-plan.md) · [正式实验](experiments/README.md) · [产物索引](docs/outputs.md) · [全部文档](docs/README.md)
 
-## 项目结构
+## 工作区与归档
 
-```text
-InfarctTrace/
-├── scripts/                                # 下载及源文件校验
-│   └── download_data.py
-├── datasets/                               # 分析输入
-│   ├── GSE252027/                          # 发现队列（成纤维细胞时序 RNA-seq）
-│   │   ├── metadata/                       # 样本表、分组与归档检查
-│   │   └── original/                       # 下载后在本地生成的定量归档
-│   ├── GSE111059/                          # 外部验证集 1：成纤维细胞芯片
-│   ├── GSE236374/                          # 外部验证集 2：全心组织 RNA-seq
-│   ├── GSE163465/                          # 补充单细胞队列（心脏 CD45⁺ 富集）
-│   └── annotation/                         # 本地基因与通路注释
-├── experiments/                            # 分阶段组织分析代码和说明
-│   ├── 01_preprocessing_differential/      # 质控、标准化、差异、候选窗口与富集
-│   │   ├── main.py
-│   │   └── docs/
-│   ├── 02_feature_selection/               # 特征筛选、重采样、生物学互证与无泄露基准
-│   │   ├── main.py
-│   │   ├── methods/
-│   │   ├── bio_validation/
-│   │   ├── benchmark_4x50/                 # 5 种主流选择器的 4×50 端到端零泄露基准
-│   │   └── docs/
-│   ├── 03_external_validation/             # 外部队列清洗、评估及单细胞定位
-│   │   ├── main.py
-│   │   └── docs/
-│   └── 04_prioritization/                  # 候选优选（待定，接入优化算法后交付）
-├── outputs/                                # 各阶段的工程产物
-│   ├── 01_preprocessing_differential/      # 矩阵、差异统计、富集与质控图
-│   ├── 02_feature_selection/
-│   │   ├── intersection_6/                 # 6 文库 D3/D7 交集基线
-│   │   ├── intersection_22/                # 22 文库 D3/D7 交集基线
-│   │   ├── union_22/                       # 22 文库并集筛选、重采样与生物学互证
-│   │   └── benchmark_4x50/                 # 5 种主流选择器 4×50 零泄露基准性能与稳定性
-│   └── 03_external_validation/
-│       ├── preprocessing/                  # 外部队列清洗
-│       ├── evaluation/                     # 表达与 ROC 评估
-│       ├── single_cell/                    # 单细胞定位
-│       └── summary/                        # 跨队列汇总
-├── provenance/                             # 数据来源、下载清单与 SHA-256
-├── papers/                                 # 论文元数据和参考文献
-├── docs/                                   # 课题规划、文献清单、数据指南与数学原理
-│   ├── idea.md                             # HDLSS 理论剖析、算法路线与论文规划
-│   ├── hdlss-reading-list.md               # 2024–2026 HDLSS 痛点与精读文献清单
-│   ├── guides/
-│   ├── math/
-│   └── outputs.md                          # 产物索引
-├── pyproject.toml                          # Python 版本要求与依赖声明
-└── uv.lock                                 # 锁定的 Python 依赖版本
-```
+| 目录 | 用途 |
+|---|---|
+| [experiments/](experiments/README.md) · [outputs/](outputs/README.md) | 正式研究的阶段计划、后续代码和产物，当前尚无正式结果 |
+| [archive/](archive/README.md) | 预实验代码、测试、运行报告和结果快照，含 01–03 及方法复现 |
+| [datasets/](datasets/README.md) · [scripts/](scripts/README.md) · [provenance/](provenance/) | 共用数据、下载工具和来源记录 |
 
-## 实验框架与当前进度
+## 当前进度
 
-**01 发现队列预处理与差异分析 → 02 特征筛选与零泄露基准诊断 → 03 外部队列与单细胞验收 → 算法优化（前端大矩阵重构与可解释反推）→ 04 候选优选**。
+**开题准备（2026-12-22）**。先讲清研究问题、现有方法的局限和验证思路。答辩共 10 分钟，汇报约 3–5 分钟，PPT 约 15 页，逐页审阅。文献讨论先作积累，暂不据此启动新实验。
 
-| 阶段 | 模块入口 | 核心交付物 | 状态 |
-|---|---|---|---|
-| 01 | [预处理与差异分析](experiments/01_preprocessing_differential/docs/README.md) | 22 文库质控、VST/归一化矩阵、全时段差异（LRT/Wald）与 GO/KEGG/GSEA 富集 | Completed |
-| 02 | [特征筛选](experiments/02_feature_selection/docs/README.md) · [4×50 零泄露基准](experiments/02_feature_selection/benchmark_4x50/docs/README.md) | D3/D7 交并集排序、ssGSEA 相关性、Bootstrap 稳定性；5 大主流模型 100% 零泄露 4×50 基准诊断 | Completed |
-| 03 | [外部队列验证](experiments/03_external_validation/docs/README.md) | `GSE111059` 与 `GSE236374` 清洗/表达/ROC/共表达、`GSE163465` 单细胞定位与跨队列汇总 | Completed |
-| 04 | [候选优选](experiments/04_prioritization/README.md) | 接入后续高维小样本算法优化后的最终候选排序、入选依据与证据摘要 | Pending |
+- **开题拟议方案**。各公开队列按质控后实际可用规模独立评价，依据各自疾病分组在训练折内预筛。拟研究关联结构不确定性、共识分组及模块与成员两级选择。历史降采样用于理解预实验，不再以寻找临界样本量为主线。
+- **稳定性怎么衡量**。Jaccard 和 Nogueira 衡量原始名单一致性，保留作对照。还可研究排序、模块及关联结构的可重复性。另行评价预测性能波动和跨亚群预测效用，避免把准确率稳定直接解读成基因稳定。最终指标待探索，正式比较前确定。
+- **开题后可探索**。CSS 解释相关基因的入选频率分散，DFG 启发动态图学习，DRFS 关注跨亚群预测效用。高相关不等于信息冗余，关键在于已知其他特征后能否提供额外信息。见[文献随记](docs/idea.md#literature-notes)。具体算法尚未定型。
 
-## 最新核心结果摘要
+### 已完成的探索性工作
 
-### 1. 阶段 02 零泄露基准诊断（`benchmark_4x50`）
+[GSE57338 固定比例降采样](experiments/02_feature_selection/downsample_gse57338/README.md)已完成。训练样本从 200 降到 20 时，高方差 4,000 基准的平均 Nogueira 从 0.333 降至 0.043。追加严格差异预筛后，n=200 时为 0.599。
 
-针对 `GSE252027` 主分析 22 份文库，按活跃重塑期（`D3 + D7 + D14`, $n=10$）对基线/非活跃期（`D0 + D1 + D28`, $n=12$），从原始定量出发执行 **100% 端到端折内预处理**（折内计数换算、低表达过滤、Top-3,907 无监督 HVG、折内 D0 基线锚定标准化与折内构图），在 **50 次重复 × 4 折分层交叉验证（200 折）** 下评估 5 种主流特征选择器（每折选 Top-8，统一固定 L2 逻辑回归评估）。 [详细说明](experiments/02_feature_selection/benchmark_4x50/docs/README.md) · [性能表](outputs/02_feature_selection/benchmark_4x50/tables/cv_4x50_performance.tsv) · [稳定性表](outputs/02_feature_selection/benchmark_4x50/tables/cv_4x50_stability.tsv)
+[GSE5406 探索性复现](experiments/02_feature_selection/benchmark_gse5406/README.md)已完成。相较 GSE66360（n=99），五模型平均 Nogueira 从 0.4392 降至 0.3548。两队列类别比例与任务不同，结果仅作描述。
 
-| 特征选择器 | 200 折 Accuracy ± SD | 200 折 AUROC ± SD | 两两 Jaccard | Nogueira 稳定性 [95% CI] | 累计不同基因数 | 入选率 ≥ 80% 基因数 |
-|---|---:|---:|---:|---:|---:|---:|
-| LASSO | 0.960 ± 0.092 | 0.992 ± 0.039 | 0.225 ± 0.145 | 0.344 [0.322, 0.367] | 106 | 0 |
-| Elastic Net | 0.949 ± 0.098 | 0.993 ± 0.041 | 0.222 ± 0.136 | 0.343 [0.324, 0.363] | 102 | 0 |
-| Random Forest | 0.946 ± 0.089 | 0.993 ± 0.033 | 0.026 ± 0.043 | 0.046 [0.041, 0.050] | 341 | 0 |
-| SVM-RFE | **0.968 ± 0.077** | **0.994 ± 0.038** | 0.169 ± 0.109 | 0.274 [0.253, 0.295] | 193 | 1 |
-| Graph-EN | 0.958 ± 0.090 | **0.994 ± 0.032** | **0.240 ± 0.163** | **0.361 [0.335, 0.387]** | **97** | 0 |
+阶段 01–03 已归档预处理、早期基线、时间窗分类诊断和旧九基因复核。[历史对比表](archive/experiments/README.md#历史结果摘要)显示，十种方法的时间窗分类 AUROC 均在 0.975–0.994 之间，单基因名单的 Nogueira 稳定性均低于 0.40。正式方法评测、时序筛选和阶段 04 分级尚未完成。
 
-结果定量揭示了高维小样本转录组中的**“高分类精度、低特征稳定性”解耦痛点**：所有方法 AUROC 均达 `0.992–0.994`，但跨折 Nogueira 稳定性全部落入低稳定区（`< 0.40`），构成了后续**前端大矩阵结构化重构与可解释特征反推算法**的公平基准线（详见 [docs/idea.md](docs/idea.md)）。
+## 哪些数据用于哪一步
 
-### 2. 早期基线筛选（`union_22`）与阶段 03 跨队列验收平台
+| 研究任务 | 数据集 | 使用边界 |
+|---|---|---|
+| 衡量模块和单基因恢复能力 | 可控分类模拟、六时点半合成 | 待生成，使用已知信号评估 |
+| 比较不同疾病任务中的筛选表现 | METABRIC（备选 TCGA-BRCA）、GSE57338、GSE141910、GSE47460 等 | 候选池，逐队列核查和独立评估 |
+| 检查方法能否推广 | Prostate、SMK_CAN_187 及[其他候选](docs/dataset-expansion-plan.md) | 前两套已有本地文件，GSE66360 仅留作历史对照 |
+| 正式心梗筛选 | GSE252027，6 时点、22 份混池文库 | 全时点建模，主对比 D7 − D3，历史时间窗分类不提供变化方向 |
+| 名单冻结后复核 | GSE111059 分选成纤维细胞、GSE236374 全心组织 | 分别复核 D7 − D3、D7 − Sham，均已用于前期探索，不参与调参或方法评测 |
+| 核查细胞来源 | GSE163465 与待选的独立心梗全细胞图谱 | 前者仅作 CD45⁺ 免疫混杂参照，成纤维细胞定位仍缺独立证据 |
 
-- **阶段 02 `union_22` 基线**：基于 3,907 个 D3/D7 并集差异基因（D7 vs 非 D7）形成 9 基因冻结候选表 [frozen_candidates.tsv](outputs/02_feature_selection/union_22/tables/frozen_candidates.tsv)，完整记录了 ssGSEA 相关性、200 折 CV 与 1,000 次 Bootstrap 稳定性。[阶段 02 结果解读](experiments/02_feature_selection/docs/results.md)
-- **阶段 03 跨队列与单细胞验收**：9 个冻结候选中，6 个（`Cthrc1`、`Postn`、`Wisp1`、`Cemip`、`Kif26b`、`C1qtnf3`）在 `GSE111059` 和 `GSE236374` 双队列均达 `BH q < 0.05` 且单细胞定位于成纤维样群；`Col24a1` 通过双队列原始 `P < 0.05`；`Cxadr` 在全心队列方向相反；`Mrc1` 在单细胞中确认为巨噬/髓系来源。这套验证流程已作为后续优化算法的**下游多维验收考场**。[阶段 03 结果解读](experiments/03_external_validation/docs/results.md) · [跨队列汇总表](outputs/03_external_validation/summary/tables/cross_cohort_validation.tsv)
+## 后续计划与交付物
 
-## 快速复现
+| 时间 | 工作 | 预期交付 |
+|---|---|---|
+| 2026.12–2027.02 | 开题论证与数据准备 | 文献整理、队列清单、方案及模拟程序 |
+| 2027.03–04 | A 疾病相关预筛与基线比较 | 各队列预筛规则、稳定性及波动来源分析 |
+| 2027.05–08 | B 稳定特征选择方法设计 | 算法原型、配置比较与调参记录 |
+| 2027.09–11 | C 多数据集验证与中期考核 | 对比、消融、敏感性分析及论文初稿 |
+| 2027.12–2028.02 | D 心梗时序应用与候选优选 | 候选排序、证据摘要及论文投稿 |
+| 2028.03–05 | 学位论文与答辩 | 论文定稿、复现材料与答辩归档 |
 
-所有命令在仓库根目录通过 `uv` 运行（依赖锁定在 [pyproject.toml](pyproject.toml) 与 [uv.lock](uv.lock)）：
+各方法共用同一训练折的候选池和选择预算。样本量允许时按受试者分层预留约 20% 作独立测试，开发期间仅在训练折内预筛、构图和调参。不同队列不拼接。详见[研究协议](docs/research-ssot.md)。
+
+## 协作与归档
+
+- 用户确认整体方案后，Antigravity 与 Codex 须立即同步本页进度、方案和计划，并在[决策日志](docs/research-ssot.md#7-决策日志与双边同步规范)追加记录。最近一次研究口径同步为 2026-12-22。
+- 开题 Word 由用户本地维护。[构想与文献随记](docs/idea.md)供追溯和探索。历史指标、名单和预测按同一次运行核对，新分析单独归档。
+
+## 快速复现与本机前置说明
+
+以下命令仅复现预实验。区分**直接读取已归档产物**（无需重跑，直接查阅 `archive/outputs/` 下 TSV/JSON/PNG）与**从源脚本复跑**。所有命令在仓库根目录通过 `uv` 运行（依赖锁定在 [pyproject.toml](pyproject.toml) 与 [uv.lock](uv.lock)）：
+
+- **本机复跑前置缺口与环境提示**：
+  1. `pyproject.toml` 当前将 PyTorch 索引源锁定为 CUDA 13.0（`cu130`），在 macOS 环境下直接执行 `uv sync --locked` 可能遇到兼容报错，需按系统环境核查或复用既有可用 `.venv`；
+  2. 从源复跑阶段 01 或 `benchmark_4x50` 需先按 [scripts/README.md](scripts/README.md) 恢复 `datasets/GSE252027/original/` 原始定量归档（本机当前缺失该目录）；
+  3. 从源复跑阶段 03 评估与单细胞需具备阶段 01 注释缓存 `.tools/org.Mm.eg.sqlite` 及完整的 `datasets/GSE163465/original/GSE163465_RAW.tar`（本机当前缺失 `.tools/org.Mm.eg.sqlite`，且 `GSE163465` 仅有未下完的 `.tar.part` 碎片，**严禁改名替代完整 tar**）；
+  4. 下方阶段 02 命令不含 `table` 步骤，不会重建或覆盖 `frozen_candidates.tsv`；临时复跑请传入 `--output-dir <临时目录>` 隔离归档产物。
 
 ```sh
-# 同步锁定环境
+# 同步锁定环境（Windows/CUDA 环境；macOS 请注意 cu130 索引差异）
 uv sync --locked
 
-# 复现 5 种主流特征选择器的 4×50 零泄露基准实验
-uv run --locked python experiments/02_feature_selection/benchmark_4x50/main.py --repeats 50 --jobs 8
+# 复现 5 种主流特征选择器的 4×50 窗口诊断基准（需先恢复 datasets/GSE252027/original/，建议加 --output-dir 隔离）
+uv run --locked python archive/experiments/02_feature_selection/benchmark_4x50/main.py --repeats 50 --jobs 8 --output-dir runs/bench4x50
 
-# 复现阶段 02 22 文库并集基线
-uv run --locked python experiments/02_feature_selection/main.py --steps selection resampling ssgsea figures
+# 复现阶段 02 22 文库并集基线（不含 table，不覆盖冻结表；建议加 --output-dir 隔离）
+uv run --locked python archive/experiments/02_feature_selection/main.py --steps selection resampling ssgsea figures --output-dir runs/union22
 
-# 复现阶段 03 外部队列验证
-uv run --locked python experiments/03_external_validation/main.py --steps evaluate visualize single-cell summary
+# 复现阶段 03 外部队列评估与汇总（仅在已备齐 .tools/org.Mm.eg.sqlite 与完整 GSE163465_RAW.tar 时执行）
+uv run --locked python archive/experiments/03_external_validation/main.py --steps evaluate visualize single-cell summary --preprocessing-dir archive/outputs/03_external_validation/preprocessing --output-dir runs/stage03
 ```
-
-## 参考与文档
-
-- [课题顶层规划与理论剖析](docs/idea.md) — HDLSS 研究现状、极小样本失效机理、前端大矩阵重构路线与双轨论文框架。
-- [HDLSS 痛点与精读文献清单](docs/hdlss-reading-list.md) — 2024–2026 顶会/顶刊痛点整理与 8 篇代表文献清单。
-- [项目文档总览](docs/README.md) — 原始实验方案、数据下载指南、阶段 01 数学原理与输出索引。
-- [阶段 01 导读](experiments/01_preprocessing_differential/docs/introduction.md) — 阅读样本表、表达矩阵和实验图表。

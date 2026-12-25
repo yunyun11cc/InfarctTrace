@@ -1,0 +1,314 @@
+subject	gsm	status	sex	case	holdout
+C02065	GSM1379812	idiopathic dilated CMP	male	1	False
+C02066	GSM1379813	ischemic	female	1	False
+C02070	GSM1379814	ischemic	male	1	False
+C02071	GSM1379815	ischemic	male	1	False
+C02085	GSM1379816	idiopathic dilated CMP	male	1	False
+C02086	GSM1379817	idiopathic dilated CMP	male	1	False
+C02155	GSM1379818	idiopathic dilated CMP	male	1	False
+C02146	GSM1379819	ischemic	female	1	False
+C02182	GSM1379820	idiopathic dilated CMP	male	1	False
+C02142	GSM1379821	ischemic	male	1	True
+C02082	GSM1379822	ischemic	male	1	True
+C02187	GSM1379823	ischemic	male	1	False
+C02141	GSM1379824	ischemic	male	1	False
+C02136	GSM1379825	ischemic	female	1	False
+C02053	GSM1379826	ischemic	male	1	False
+C01984	GSM1379827	idiopathic dilated CMP	male	1	False
+C02034	GSM1379828	ischemic	male	1	False
+C02042	GSM1379829	ischemic	male	1	True
+P01119	GSM1379830	non-failing	female	0	False
+P01151	GSM1379831	non-failing	female	0	False
+P01160	GSM1379832	non-failing	female	0	True
+P01185	GSM1379833	non-failing	male	0	False
+P01199	GSM1379834	non-failing	female	0	False
+P01207	GSM1379835	non-failing	female	0	False
+P01215	GSM1379836	non-failing	female	0	False
+P01225	GSM1379837	non-failing	male	0	True
+P01238	GSM1379838	non-failing	female	0	False
+P01248	GSM1379839	non-failing	male	0	False
+P01249	GSM1379840	non-failing	male	0	False
+P01251	GSM1379841	non-failing	male	0	False
+P01277	GSM1379842	non-failing	female	0	False
+P01202	GSM1379843	non-failing	male	0	False
+P01200	GSM1379844	non-failing	male	0	False
+P01273	GSM1379845	non-failing	male	0	True
+P01256	GSM1379846	non-failing	male	0	True
+P01281	GSM1379847	non-failing	female	0	False
+P01025	GSM1379848	non-failing	male	0	False
+P01257	GSM1379849	non-failing	female	0	False
+P01226	GSM1379850	non-failing	male	0	False
+P01259	GSM1379851	non-failing	male	0	True
+P01122	GSM1379852	non-failing	female	0	False
+P01171	GSM1379853	non-failing	female	0	False
+P01197	GSM1379854	non-failing	male	0	False
+P01237	GSM1379855	non-failing	female	0	False
+C00145	GSM1379856	non-failing	male	0	False
+C00086	GSM1379857	non-failing	male	0	False
+C00094	GSM1379858	non-failing	male	0	False
+C00134	GSM1379859	non-failing	male	0	False
+C00146	GSM1379860	non-failing	male	0	False
+C00091	GSM1379861	non-failing	male	0	False
+C00075	GSM1379862	non-failing	male	0	False
+P01279	GSM1379863	non-failing	female	0	False
+P01232	GSM1379864	non-failing	male	0	True
+P01176	GSM1379865	non-failing	male	0	False
+P01136	GSM1379866	non-failing	female	0	True
+P01138	GSM1379867	non-failing	female	0	False
+P01252	GSM1379868	non-failing	male	0	False
+P01184	GSM1379869	non-failing	female	0	False
+P01067	GSM1379870	non-failing	male	0	False
+P01140	GSM1379871	non-failing	female	0	False
+P01100	GSM1379872	non-failing	male	0	False
+P01183	GSM1379873	non-failing	male	0	True
+P01152	GSM1379874	non-failing	male	0	True
+P01165	GSM1379875	non-failing	female	0	False
+P01101	GSM1379876	non-failing	female	0	False
+C00079	GSM1379877	non-failing	female	0	True
+C00108	GSM1379878	non-failing	male	0	True
+P00368	GSM1379879	idiopathic dilated CMP	male	1	False
+C00171	GSM1379880	non-failing	male	0	False
+C00040	GSM1379881	non-failing	male	0	False
+C00048	GSM1379882	non-failing	male	0	False
+C00080	GSM1379883	non-failing	male	0	False
+C00081	GSM1379884	non-failing	male	0	False
+C00099	GSM1379885	non-failing	male	0	False
+C00116	GSM1379886	non-failing	female	0	False
+C00062	GSM1379887	non-failing	male	0	False
+C00078	GSM1379888	non-failing	male	0	False
+C00160	GSM1379889	non-failing	male	0	False
+C00164	GSM1379890	non-failing	male	0	False
+C00043	GSM1379891	non-failing	male	0	False
+C00077	GSM1379892	non-failing	female	0	False
+C00138	GSM1379893	non-failing	female	0	False
+C00133	GSM1379894	non-failing	female	0	False
+C00109	GSM1379895	non-failing	female	0	False
+C00115	GSM1379896	non-failing	female	0	False
+C00060	GSM1379897	non-failing	female	0	False
+C00064	GSM1379898	non-failing	female	0	False
+C00101	GSM1379899	non-failing	male	0	False
+C00102	GSM1379900	non-failing	female	0	False
+C00104	GSM1379901	non-failing	male	0	False
+C00118	GSM1379902	non-failing	female	0	False
+C00120	GSM1379903	non-failing	male	0	False
+C00121	GSM1379904	non-failing	male	0	True
+C00122	GSM1379905	non-failing	female	0	False
+C00127	GSM1379906	non-failing	female	0	False
+C00150	GSM1379907	non-failing	female	0	True
+C00151	GSM1379908	non-failing	female	0	False
+C00119	GSM1379909	non-failing	female	0	True
+C00170	GSM1379910	non-failing	male	0	True
+C00153	GSM1379911	non-failing	female	0	False
+C00157	GSM1379912	non-failing	male	0	False
+C00162	GSM1379913	non-failing	female	0	True
+C00163	GSM1379914	non-failing	male	0	False
+C00165	GSM1379915	non-failing	female	0	False
+P01036	GSM1379916	idiopathic dilated CMP	male	1	False
+P01039	GSM1379917	idiopathic dilated CMP	male	1	True
+C00041	GSM1379918	non-failing	male	0	False
+C00042	GSM1379919	non-failing	male	0	False
+C00044	GSM1379920	non-failing	male	0	False
+C00045	GSM1379921	non-failing	female	0	False
+C00097	GSM1379922	non-failing	female	0	True
+C00098	GSM1379923	non-failing	male	0	False
+C00076	GSM1379924	non-failing	male	0	False
+C00096	GSM1379925	non-failing	male	0	False
+C00107	GSM1379926	non-failing	female	0	False
+C00083	GSM1379927	non-failing	female	0	False
+C02068	GSM1379928	ischemic	male	1	False
+C02069	GSM1379929	idiopathic dilated CMP	male	1	True
+C02077	GSM1379930	ischemic	male	1	False
+C02080	GSM1379931	idiopathic dilated CMP	female	1	False
+C02081	GSM1379932	idiopathic dilated CMP	male	1	False
+C02092	GSM1379933	ischemic	male	1	False
+C02094	GSM1379934	idiopathic dilated CMP	female	1	True
+C02095	GSM1379935	idiopathic dilated CMP	male	1	False
+C02097	GSM1379936	idiopathic dilated CMP	male	1	False
+C02109	GSM1379937	idiopathic dilated CMP	male	1	True
+C02111	GSM1379938	ischemic	male	1	False
+C01954	GSM1379939	idiopathic dilated CMP	male	1	False
+C01960	GSM1379940	idiopathic dilated CMP	male	1	False
+C01990	GSM1379941	idiopathic dilated CMP	male	1	False
+C01997	GSM1379942	idiopathic dilated CMP	female	1	False
+C02031	GSM1379943	ischemic	male	1	True
+C02045	GSM1379944	idiopathic dilated CMP	male	1	True
+C02057	GSM1379945	ischemic	male	1	False
+C02061	GSM1379946	ischemic	female	1	True
+C02116	GSM1379947	idiopathic dilated CMP	male	1	True
+C02123	GSM1379948	ischemic	male	1	False
+C02083	GSM1379949	ischemic	female	1	True
+C02058	GSM1379950	idiopathic dilated CMP	male	1	False
+C02114	GSM1379951	ischemic	male	1	False
+C02130	GSM1379952	ischemic	male	1	True
+C02131	GSM1379953	ischemic	male	1	False
+C02177	GSM1379954	idiopathic dilated CMP	male	1	False
+P01082	GSM1379955	idiopathic dilated CMP	male	1	False
+P01163	GSM1379956	idiopathic dilated CMP	male	1	False
+P00343	GSM1379957	idiopathic dilated CMP	male	1	False
+P00025	GSM1379958	ischemic	male	1	False
+P00026	GSM1379959	ischemic	male	1	False
+P00038	GSM1379960	ischemic	male	1	False
+P00460	GSM1379961	non-failing	male	0	False
+C00113	GSM1379962	non-failing	female	0	False
+P00166	GSM1379963	idiopathic dilated CMP	male	1	False
+P00176	GSM1379964	ischemic	male	1	False
+P01070	GSM1379965	non-failing	male	0	True
+C00112	GSM1379966	non-failing	female	0	False
+P01085	GSM1379967	non-failing	female	0	True
+C00142	GSM1379968	non-failing	male	0	False
+C00137	GSM1379969	non-failing	female	0	True
+C00111	GSM1379970	non-failing	male	0	False
+C00114	GSM1379971	non-failing	male	0	False
+C00047	GSM1379972	non-failing	female	0	True
+C00049	GSM1379973	non-failing	female	0	False
+C00057	GSM1379974	non-failing	female	0	True
+C00058	GSM1379975	non-failing	male	0	False
+C00067	GSM1379976	non-failing	female	0	True
+C00069	GSM1379977	non-failing	female	0	False
+C00070	GSM1379978	non-failing	male	0	False
+C00082	GSM1379979	non-failing	male	0	False
+C00084	GSM1379980	non-failing	male	0	False
+C00088	GSM1379981	non-failing	female	0	False
+C00089	GSM1379982	non-failing	female	0	True
+C00093	GSM1379983	non-failing	female	0	False
+P01287	GSM1379984	non-failing	female	0	False
+C00154	GSM1379985	non-failing	female	0	False
+C00155	GSM1379986	non-failing	male	0	False
+C00117	GSM1379987	non-failing	male	0	False
+C00140	GSM1379988	non-failing	male	0	False
+C00100	GSM1379989	non-failing	male	0	False
+C00136	GSM1379990	non-failing	male	0	False
+C00149	GSM1379991	non-failing	male	0	False
+C02064	GSM1379992	ischemic	male	1	False
+C02099	GSM1379993	idiopathic dilated CMP	female	1	False
+C02100	GSM1379994	idiopathic dilated CMP	male	1	False
+C02101	GSM1379995	idiopathic dilated CMP	female	1	False
+C02104	GSM1379996	idiopathic dilated CMP	female	1	False
+C02107	GSM1379997	ischemic	male	1	False
+C02150	GSM1379998	ischemic	male	1	False
+C02152	GSM1379999	ischemic	male	1	False
+C02154	GSM1380000	ischemic	male	1	False
+C02156	GSM1380001	ischemic	male	1	False
+C02157	GSM1380002	ischemic	male	1	False
+C02158	GSM1380003	idiopathic dilated CMP	male	1	True
+C02168	GSM1380004	ischemic	male	1	False
+C02170	GSM1380005	ischemic	male	1	False
+C02172	GSM1380006	idiopathic dilated CMP	male	1	True
+C02174	GSM1380007	ischemic	male	1	False
+P00331	GSM1380008	non-failing	female	0	False
+P00226	GSM1380009	idiopathic dilated CMP	male	1	False
+P00365	GSM1380010	non-failing	female	0	False
+P00325	GSM1380011	non-failing	male	0	False
+P00381	GSM1380012	non-failing	male	0	False
+P00477	GSM1380013	non-failing	female	0	False
+P00490	GSM1380014	non-failing	female	0	False
+P00497	GSM1380015	non-failing	female	0	True
+P00307	GSM1380016	idiopathic dilated CMP	male	1	False
+P00003	GSM1380017	idiopathic dilated CMP	male	1	False
+C02037	GSM1380018	ischemic	male	1	False
+C02193	GSM1380019	ischemic	male	1	True
+C01957	GSM1380020	idiopathic dilated CMP	male	1	False
+P00322	GSM1380021	non-failing	male	0	True
+C02190	GSM1380022	idiopathic dilated CMP	male	1	False
+C02038	GSM1380023	idiopathic dilated CMP	female	1	False
+C02440	GSM1380024	ischemic	male	1	False
+C02454	GSM1380025	idiopathic dilated CMP	male	1	False
+P01081	GSM1380026	idiopathic dilated CMP	male	1	True
+P01121	GSM1380027	non-failing	male	0	False
+P01050	GSM1380028	idiopathic dilated CMP	male	1	False
+P01012	GSM1380029	idiopathic dilated CMP	male	1	True
+P01064	GSM1380030	ischemic	male	1	False
+P01194	GSM1380031	idiopathic dilated CMP	male	1	True
+P01075	GSM1380032	idiopathic dilated CMP	male	1	False
+P01118	GSM1380033	idiopathic dilated CMP	female	1	False
+P01141	GSM1380034	idiopathic dilated CMP	female	1	True
+P01072	GSM1380035	idiopathic dilated CMP	male	1	False
+P01108	GSM1380036	idiopathic dilated CMP	male	1	False
+P01019	GSM1380037	idiopathic dilated CMP	male	1	False
+P01179	GSM1380038	idiopathic dilated CMP	female	1	True
+P01055	GSM1380039	idiopathic dilated CMP	male	1	False
+P00043	GSM1380040	ischemic	male	1	False
+P00059	GSM1380041	ischemic	male	1	False
+P00062	GSM1380042	ischemic	female	1	False
+P00069	GSM1380043	ischemic	male	1	False
+P00073	GSM1380044	ischemic	male	1	False
+P00080	GSM1380045	ischemic	male	1	False
+P00082	GSM1380046	idiopathic dilated CMP	male	1	False
+P00086	GSM1380047	ischemic	male	1	False
+P00090	GSM1380048	idiopathic dilated CMP	male	1	False
+P00092	GSM1380049	ischemic	male	1	False
+P00093	GSM1380050	idiopathic dilated CMP	male	1	False
+P00115	GSM1380051	ischemic	male	1	False
+P00116	GSM1380052	ischemic	male	1	False
+P00127	GSM1380053	idiopathic dilated CMP	male	1	True
+P00130	GSM1380054	ischemic	male	1	False
+P00134	GSM1380055	ischemic	female	1	False
+P00136	GSM1380056	idiopathic dilated CMP	male	1	True
+P00140	GSM1380057	ischemic	male	1	True
+P00141	GSM1380058	idiopathic dilated CMP	male	1	True
+P00143	GSM1380059	idiopathic dilated CMP	male	1	False
+P00145	GSM1380060	ischemic	male	1	False
+P00146	GSM1380061	ischemic	male	1	False
+P00147	GSM1380062	idiopathic dilated CMP	male	1	False
+P00149	GSM1380063	ischemic	male	1	False
+P00150	GSM1380064	ischemic	male	1	False
+P00153	GSM1380065	ischemic	male	1	False
+P00158	GSM1380066	ischemic	male	1	False
+P00162	GSM1380067	ischemic	male	1	False
+P00177	GSM1380068	idiopathic dilated CMP	female	1	False
+P00187	GSM1380069	ischemic	male	1	False
+P00201	GSM1380070	ischemic	female	1	False
+P00202	GSM1380071	ischemic	male	1	False
+P00204	GSM1380072	idiopathic dilated CMP	female	1	False
+P00206	GSM1380073	idiopathic dilated CMP	male	1	False
+P00207	GSM1380074	ischemic	female	1	False
+P00208	GSM1380075	idiopathic dilated CMP	male	1	True
+P00123	GSM1380076	ischemic	male	1	False
+P00215	GSM1380077	idiopathic dilated CMP	male	1	False
+P00227	GSM1380078	idiopathic dilated CMP	male	1	True
+P00228	GSM1380079	ischemic	male	1	False
+P00229	GSM1380080	idiopathic dilated CMP	male	1	False
+P00234	GSM1380081	ischemic	female	1	False
+P00245	GSM1380082	idiopathic dilated CMP	male	1	False
+P00251	GSM1380083	idiopathic dilated CMP	male	1	False
+P00265	GSM1380084	idiopathic dilated CMP	male	1	False
+P00268	GSM1380085	idiopathic dilated CMP	male	1	True
+P00271	GSM1380086	ischemic	male	1	False
+P00273	GSM1380087	ischemic	male	1	False
+P00283	GSM1380088	idiopathic dilated CMP	male	1	False
+P00286	GSM1380089	ischemic	male	1	False
+P00290	GSM1380090	ischemic	male	1	False
+P00292	GSM1380091	ischemic	male	1	False
+P00296	GSM1380092	ischemic	female	1	False
+P00302	GSM1380093	ischemic	male	1	False
+P00308	GSM1380094	idiopathic dilated CMP	female	1	False
+P00317	GSM1380095	idiopathic dilated CMP	female	1	True
+P00319	GSM1380096	idiopathic dilated CMP	female	1	False
+P00323	GSM1380097	ischemic	male	1	False
+P00337	GSM1380098	idiopathic dilated CMP	female	1	False
+P00348	GSM1380099	idiopathic dilated CMP	male	1	True
+P00353	GSM1380100	ischemic	male	1	True
+P00389	GSM1380101	ischemic	female	1	True
+P00333	GSM1380102	idiopathic dilated CMP	female	1	True
+P00347	GSM1380103	idiopathic dilated CMP	female	1	False
+P00418	GSM1380104	ischemic	male	1	False
+P00182	GSM1380105	ischemic	male	1	False
+P00189	GSM1380106	ischemic	female	1	False
+P00219	GSM1380107	ischemic	female	1	False
+P00239	GSM1380108	ischemic	male	1	False
+P00240	GSM1380109	ischemic	male	1	False
+P00242	GSM1380110	ischemic	male	1	False
+P00248	GSM1380111	ischemic	male	1	False
+P00266	GSM1380112	ischemic	male	1	True
+P00267	GSM1380113	ischemic	male	1	False
+P00275	GSM1380114	ischemic	male	1	False
+P00278	GSM1380115	ischemic	male	1	False
+P00280	GSM1380116	ischemic	male	1	False
+P00282	GSM1380117	ischemic	male	1	False
+P00315	GSM1380118	idiopathic dilated CMP	male	1	True
+P00205	GSM1380119	ischemic	male	1	False
+C02093	GSM1380120	ischemic	male	1	False
+P01104	GSM1380121	idiopathic dilated CMP	female	1	True
+P01245	GSM1380122	non-failing	male	0	True
+P01270	GSM1380123	non-failing	female	0	False
+P01105	GSM1380124	non-failing	male	0	False

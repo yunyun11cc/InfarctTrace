@@ -1,0 +1,53 @@
+{
+  "mapping_complete": true,
+  "module_size_sum_equals_p": true,
+  "unique_module_ids": true,
+  "methods": {
+    "LASSO": {
+      "Z_mod_equals_C_mod_ge1": true,
+      "fold_member_count_sum_equals_K": true,
+      "P_module_ge_max_P_gene": true,
+      "jaccard_bounds_ok": true,
+      "nogueira_finite": true,
+      "random_perm_p_bounds_ok": true,
+      "passed": true
+    },
+    "ElasticNet": {
+      "Z_mod_equals_C_mod_ge1": true,
+      "fold_member_count_sum_equals_K": true,
+      "P_module_ge_max_P_gene": true,
+      "jaccard_bounds_ok": true,
+      "nogueira_finite": true,
+      "random_perm_p_bounds_ok": true,
+      "passed": true
+    },
+    "RandomForest": {
+      "Z_mod_equals_C_mod_ge1": true,
+      "fold_member_count_sum_equals_K": true,
+      "P_module_ge_max_P_gene": true,
+      "jaccard_bounds_ok": true,
+      "nogueira_finite": true,
+      "random_perm_p_bounds_ok": true,
+      "passed": true
+    },
+    "SVM_RFE": {
+      "Z_mod_equals_C_mod_ge1": true,
+      "fold_member_count_sum_equals_K": true,
+      "P_module_ge_max_P_gene": true,
+      "jaccard_bounds_ok": true,
+      "nogueira_finite": true,
+      "random_perm_p_bounds_ok": true,
+      "passed": true
+    },
+    "Graph_EN": {
+      "Z_mod_equals_C_mod_ge1": true,
+      "fold_member_count_sum_equals_K": true,
+      "P_module_ge_max_P_gene": true,
+      "jaccard_bounds_ok": true,
+      "nogueira_finite": true,
+      "random_perm_p_bounds_ok": true,
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

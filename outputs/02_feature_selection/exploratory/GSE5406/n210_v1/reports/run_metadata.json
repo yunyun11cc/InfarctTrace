@@ -1,0 +1,42 @@
+{
+  "cohort": "GSE5406",
+  "platform": "GPL96",
+  "task": "heart failure vs nonfailing donor",
+  "positive": {
+    "ischemic": 108,
+    "idiopathic": 86
+  },
+  "negative": 16,
+  "n_samples": 210,
+  "genes": 12502,
+  "aggregation": "sample-wise median by unambiguous gene symbol",
+  "cv": "RepeatedStratifiedKFold(5 x 10), no extra holdout",
+  "seed": 66360,
+  "fold_seed": "66360 + 1009 * fold_id (0-based)",
+  "HVG": 4000,
+  "union": 4645,
+  "K": 8,
+  "workers": 5,
+  "python": "3.11.15",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "joblib": "1.6.0"
+  },
+  "sources_sha256": {
+    "original/GSE5406_series_matrix.txt.gz": "a837345905701efc7ff4e4740aa926f9b0e2874ef713636d25e1041acdeeac74",
+    "annotation/GPL96.annot.gz": "88e0b22362bac779eb220b3b185c80faa6510a92b9358eaad159a561ab4351c4"
+  },
+  "code_and_reference_sha256": {
+    "experiments/02_feature_selection/benchmark_gse5406/run.py": "0600b7142bf58a7f2e32fa503ed3eef93dc4b498f03a409e6f04f4580d51e703",
+    "archive/experiments/02_feature_selection/benchmark_hdlss_n100/run_benchmark.py": "886e79c6418c3f054cbef528d5a240b9514f3f3b5c77ef888c25cf9e744fcb2e",
+    "archive/experiments/02_feature_selection/benchmark_4x50/feature_selectors.py": "2df7d42b1433e538696a9e22666b4577f723edaf8f8785eeb6e1050a57ebaf53",
+    "archive/experiments/02_feature_selection/benchmark_4x50/stability.py": "0efa3ad57559e8a8a7f387910173af4857ebd223175adbedac4e6f51e0c645af",
+    "archive/experiments/02_feature_selection/benchmark_4x50/config.py": "506aba30da5fc64a12b080cab9835880784d1048982c62f8a0cf3b7e24282e03",
+    "uv.lock": "b772786ebff350860f6bddd0ebc6941fe75ea1e30d86ebee8eda252343eeb12c",
+    "archive/outputs/02_feature_selection/benchmark_hdlss_n100/GSE66360/tables/comparison_stability.tsv": "4e7bde87a08f7135be47dcb96c51639850da55755578e8f67dc44ec326a8ef9e",
+    "archive/outputs/02_feature_selection/benchmark_hdlss_n100/GSE66360/tables/comparison_performance.tsv": "23884d4ccc21bc4217dace9bde62907bb7f33f52a65c0614bc8ecfdd811b6749"
+  }
+}

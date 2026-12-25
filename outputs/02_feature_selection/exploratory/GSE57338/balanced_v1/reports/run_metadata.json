@@ -1,0 +1,79 @@
+{
+  "dataset": "GSE57338",
+  "platform": "GPL11532",
+  "source_sha256": {
+    "original/GSE57338_series_matrix.txt.gz": "7bcc3b96442bb8b42fa5ee56537b943b01c0b3ce079d5c2d5c6f3db0f1778a1d",
+    "annotation/GPL11532.annot.gz": "37b8fcd75b056d119998c1c05fc5948462ced6324a47bc3680a7b10b948381f1"
+  },
+  "genes": 18615,
+  "n": 313,
+  "development": [
+    109,
+    141
+  ],
+  "holdout": [
+    27,
+    36
+  ],
+  "class_order": [
+    "non-failing",
+    "heart failure"
+  ],
+  "sizes": [
+    200,
+    150,
+    100,
+    80,
+    60,
+    40,
+    20
+  ],
+  "seed": 66360,
+  "step": 1009,
+  "disjoint_base": 20261218,
+  "repeats": 20,
+  "ratio": "1:1",
+  "HVG": 4000,
+  "top_k": 8,
+  "models": [
+    "LASSO",
+    "ElasticNet",
+    "RandomForest",
+    "SVM_RFE",
+    "Graph_EN"
+  ],
+  "jobs": 6,
+  "python": "3.11.15",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "sha256": {
+    "experiments/02_feature_selection/downsample_gse57338/run.py": "a330f6287a6029739b52fd9db4d06ee93cbd0e9227e34af6ca1706642edea663",
+    "archive/experiments/02_feature_selection/benchmark_hdlss_n100/run_benchmark.py": "886e79c6418c3f054cbef528d5a240b9514f3f3b5c77ef888c25cf9e744fcb2e",
+    "archive/experiments/02_feature_selection/benchmark_4x50/feature_selectors.py": "2df7d42b1433e538696a9e22666b4577f723edaf8f8785eeb6e1050a57ebaf53",
+    "archive/experiments/02_feature_selection/benchmark_4x50/stability.py": "0efa3ad57559e8a8a7f387910173af4857ebd223175adbedac4e6f51e0c645af",
+    "experiments/02_feature_selection/downsample_gse57338/summary.py": "373292889950272fd0f46b43b72622805bbcdd04606cb16d5f5e4097baef98d6",
+    "experiments/02_feature_selection/downsample_gse57338/plot.py": "1fab8e8082bf204a7f8e9d9cdbebeac73e1be57f0a85b8e70e320a418be8d613",
+    "experiments/02_feature_selection/benchmark_gse5406/run.py": "0600b7142bf58a7f2e32fa503ed3eef93dc4b498f03a409e6f04f4580d51e703",
+    "archive/experiments/02_feature_selection/benchmark_4x50/config.py": "506aba30da5fc64a12b080cab9835880784d1048982c62f8a0cf3b7e24282e03",
+    "uv.lock": "b772786ebff350860f6bddd0ebc6941fe75ea1e30d86ebee8eda252343eeb12c",
+    "experiments/02_feature_selection/downsample_gse57338/screen.py": "48915dfc8bd7dc7cb1ae171d246e1a8a0b12d5fb5974962691cefe6c4609bb89",
+    "experiments/02_feature_selection/downsample_gse57338/compare.py": "4797accb744c0788f831f84f2b57e345eefa132f6cf702b6e0943a5c9083798f",
+    "experiments/02_feature_selection/downsample_gse57338/plot_screen.py": "71d0435281aaac148cd8934a25fb5ceff3279cd9e03fe8307013a3d39bb7b66b"
+  },
+  "additional_screening": {
+    "jobs": 3,
+    "strategies": [
+      "HVG50",
+      "DE50",
+      "strict"
+    ],
+    "paired_with": "HVG4000",
+    "strict_minimum": 8,
+    "strict_n20_complete": 14
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "experiment": "GSE252027_module_substitution_v1",
+  "scope_note": "固定历史全数据 D3/D7 差异并集候选池（3,907 基因）与固定参考模块下的探索性选择行为诊断；不用于估计泛化性能，也不作为新算法有效性证明。",
+  "exp1_alignment": {
+    "checked": true,
+    "all_match": true,
+    "vst_sha256_match": true,
+    "union_sha256_match": true,
+    "samples_sha256_match": true,
+    "shape_match": true,
+    "timepoint_counts_match": true
+  },
+  "parameters": {
+    "seed": 42,
+    "n_splits": 4,
+    "n_repeats": 50,
+    "total_folds": 200,
+    "top_k": 8,
+    "methods": [
+      "LASSO",
+      "ElasticNet",
+      "RandomForest",
+      "SVM_RFE",
+      "Graph_EN"
+    ],
+    "main_cutoff_h": 0.3,
+    "sensitivity_cutoffs_h": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "n_random_perms": 1000,
+    "random_perm_seed": 1042
+  },
+  "data_audit": {
+    "inputs": {
+      "vst_path": "/Users/yunsir/InfarctTrace/archive/outputs/01_preprocessing_differential/matrices/timecourse_vst.tsv.gz",
+      "vst_sha256": "58a85722dd1d347837687b31d4259cffdd57d983cebd18949d4bcc86e1b1e343",
+      "union_path": "/Users/yunsir/InfarctTrace/archive/outputs/01_preprocessing_differential/tables/d3_d7_union.tsv",
+      "union_sha256": "a5d7f3b70c1173b7b3c8aea56cfcf85c047f47f58a5b32fe06714c9f22a089d8",
+      "samples_path": "/Users/yunsir/InfarctTrace/archive/outputs/01_preprocessing_differential/tables/discovery_samples.csv",
+      "samples_sha256": "09a75029bc29983dd6f30b68febe06a943c5f65060e2c5381b8d5a9884daa4ba",
+      "inclusion_path": "/Users/yunsir/InfarctTrace/archive/outputs/01_preprocessing_differential/tables/sample_inclusion.csv",
+      "inclusion_sha256": "2bf31c366d73a8fff2c7f6230294a3b689845f3a733a7483306d68b0d5898726"
+    },
+    "vst_full_shape": [
+      19312,
+      22
+    ],
+    "selected_matrix_shape": [
+      3907,
+      22
+    ],
+    "samples_raw_total": 24,
+    "samples_kept_total": 22,
+    "samples_excluded": [
+      {
+        "gsm": "GSM7992335",
+        "day": 3,
+        "replicate": 2
+      },
+      {
+        "gsm": "GSM7992336",
+        "day": 3,
+        "replicate": 3
+      }
+    ],
+    "timepoint_counts": {
+      "D0": 4,
+      "D1": 4,
+      "D3": 2,
+      "D7": 4,
+      "D14": 4,
+      "D28": 4
+    },
+    "window_counts": {
+      "active_D3_D7_D14": 10,
+      "inactive_D0_D1_D28": 12
+    },
+    "candidate_pool_rule": "DESeq2 Wald DEGs union of D3 vs D0 and D7 vs D0 (padj < 0.05 and |log2FC| >= 1); step04_window_selection.py",
+    "candidate_breakdown": {
+      "union_total": 3907,
+      "d3_pass": 3385,
+      "d7_pass": 1663,
+      "intersection": 1141,
+      "only_d3": 2244,
+      "only_d7": 522
+    },
+    "gene_symbol_audit": {
+      "missing_symbol_count": 148,
+      "duplicate_symbol_unique_names": 2,
+      "duplicate_symbol_total_rows": 4,
+      "top50_missing_symbol_count": 0,
+      "top50_duplicate_display_labels": 0
+    },
+    "expression_audit": {
+      "full22_zero_var_genes": 0,
+      "full22_var_min": 0.014979691631760701,
+      "full22_var_median": 0.1752376224757361,
+      "full22_var_max": 13.692986608204066,
+      "vst_min": 5.480110603435162,
+      "vst_max": 20.827976590340842
+    }
+  },
+  "clustering_overviews": {
+    "0.2": {
+      "cutoff_h": 0.2,
+      "n_modules": 1055,
+      "n_singletons": 603,
+      "pct_singletons": 57.156398104265406,
+      "n_multi_member": 452,
+      "pct_multi_member": 42.843601895734594,
+      "genes_in_multi_member": 3304,
+      "pct_genes_in_multi_member": 84.56616329664705,
+      "size_mean": 3.7033175355450236,
+      "size_median": 1.0,
+      "size_q75": 2.0,
+      "size_max": 547,
+      "multi_mean_abs_corr_median": 0.8427876398343324,
+      "multi_min_abs_corr_min": 0.3303019855718725
+    },
+    "0.3": {
+      "cutoff_h": 0.3,
+      "n_modules": 468,
+      "n_singletons": 158,
+      "pct_singletons": 33.76068376068376,
+      "n_multi_member": 310,
+      "pct_multi_member": 66.23931623931624,
+      "genes_in_multi_member": 3749,
+      "pct_genes_in_multi_member": 95.95597645252111,
+      "size_mean": 8.348290598290598,
+      "size_median": 2.0,
+      "size_q75": 4.0,
+      "size_max": 942,
+      "multi_mean_abs_corr_median": 0.769721813450412,
+      "multi_min_abs_corr_min": 0.06612074332446131
+    },
+    "0.4": {
+      "cutoff_h": 0.4,
+      "n_modules": 196,
+      "n_singletons": 35,
+      "pct_singletons": 17.857142857142858,
+      "n_multi_member": 161,
+      "pct_multi_member": 82.14285714285714,
+      "genes_in_multi_member": 3872,
+      "pct_genes_in_multi_member": 99.1041719989762,
+      "size_mean": 19.933673469387756,
+      "size_median": 3.0,
+      "size_q75": 6.0,
+      "size_max": 1254,
+      "multi_mean_abs_corr_median": 0.6984192457135456,
+      "multi_min_abs_corr_min": 0.0007882504149018172
+    }
+  },
+  "exp1_mean_abs_corr_overview": {
+    "cutoff_h": 0.3,
+    "n_modules": 502,
+    "n_singletons": 182,
+    "pct_singletons": 36.254980079681275,
+    "n_multi_member": 320,
+    "pct_multi_member": 63.745019920318725,
+    "genes_in_multi_member": 3725,
+    "pct_genes_in_multi_member": 95.34169439467622,
+    "size_mean": 7.782868525896414,
+    "size_median": 2.0,
+    "size_q75": 3.75,
+    "size_max": 979,
+    "multi_mean_abs_corr_median": 0.7647109029077785,
+    "multi_min_abs_corr_min": 0.20008581826257044
+  },
+  "padding_audit": {
+    "LASSO": {
+      "padded_folds": 0,
+      "total_folds": 200,
+      "min_nonzero": 37,
+      "median_nonzero": 66.5,
+      "max_nonzero": 113
+    },
+    "ElasticNet": {
+      "padded_folds": 0,
+      "total_folds": 200,
+      "min_nonzero": 104,
+      "median_nonzero": 153.0,
+      "max_nonzero": 204
+    },
+    "RandomForest": {
+      "padded_folds": 0,
+      "total_folds": 200,
+      "min_nonzero": 324,
+      "median_nonzero": 374.0,
+      "max_nonzero": 408
+    },
+    "SVM_RFE": {
+      "padded_folds": 0,
+      "total_folds": 200,
+      "min_nonzero": 3907,
+      "median_nonzero": 3907.0,
+      "max_nonzero": 3907
+    },
+    "Graph_EN": {
+      "padded_folds": 0,
+      "total_folds": 200,
+      "min_nonzero": 105,
+      "median_nonzero": 136.0,
+      "max_nonzero": 175
+    }
+  },
+  "nonzero_only_sensitivity": {},
+  "figure2_selection_rules": {
+    "LASSO": "无模块满足严格4.5节条件（0个），改为按多成员模块入选频率展示前4个",
+    "ElasticNet": "无模块满足严格4.5节条件（0个），改为按多成员模块入选频率展示前4个"
+  },
+  "runtime": {
+    "python": "3.11.15 (main, May  4 2026, 21:04:48) [Clang 22.1.3 ]",
+    "platform": "macOS-26.4.1-arm64-arm-64bit",
+    "total_sec": 193.10992804192938
+  },
+  "output_dir": "/Users/yunsir/InfarctTrace/outputs/02_feature_selection/exploratory/GSE252027/module_substitution_v1",
+  "figures_count": 39
+}

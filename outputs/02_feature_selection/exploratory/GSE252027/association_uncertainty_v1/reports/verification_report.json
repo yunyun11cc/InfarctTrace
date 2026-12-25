@@ -1,0 +1,119 @@
+{
+  "raw": {
+    "label": "raw",
+    "stratification_exact": true,
+    "no_duplicate_samples_within_resample": true,
+    "top50_symmetry_max_abs_diff": {
+      "full_r": 0.0,
+      "full_abs_r": 0.0,
+      "mean_abs_r": 0.0,
+      "sd_r": 0.0,
+      "mean_W_alpha1": 0.0
+    },
+    "top50_symmetry_ok": true,
+    "full_r_range": [
+      -0.9763183345483257,
+      0.9980826113321066
+    ],
+    "full_abs_r_range": [
+      3.6333716895217887e-07,
+      0.9980826113321066
+    ],
+    "mean_abs_r_range": [
+      0.06777691193995589,
+      0.9982776735233623
+    ],
+    "sd_r_range": [
+      0.0007011550937224292,
+      0.7030573666704387
+    ],
+    "mean_W_ranges": {
+      "0.0": [
+        0.06777691193995589,
+        0.9982776735233623
+      ],
+      "0.5": [
+        0.033596305660025985,
+        0.9979270959765009
+      ],
+      "1.0": [
+        0.013516003147480646,
+        0.9975765184296398
+      ],
+      "1.5": [
+        0.0,
+        0.9972259408827785
+      ],
+      "2.0": [
+        0.0,
+        0.9968753633359174
+      ]
+    },
+    "bounds_ok": true,
+    "alpha0_recovery_max_abs_diff": 0.0,
+    "alpha0_recovery_ok": true,
+    "monotonicity_max_violation": 0.0,
+    "monotonicity_ok": true,
+    "valid_pair_count_consistent": true,
+    "all_passed": true
+  },
+  "window_residual": {
+    "label": "window_residual",
+    "stratification_exact": true,
+    "no_duplicate_samples_within_resample": true,
+    "top50_symmetry_max_abs_diff": {
+      "full_r": 0.0,
+      "full_abs_r": 0.0,
+      "mean_abs_r": 0.0,
+      "sd_r": 0.0,
+      "mean_W_alpha1": 0.0
+    },
+    "top50_symmetry_ok": true,
+    "full_r_range": [
+      -0.9811014639813096,
+      0.9978309734671298
+    ],
+    "full_abs_r_range": [
+      7.1248866682338015e-09,
+      0.9978309734671298
+    ],
+    "mean_abs_r_range": [
+      0.06794096868110197,
+      0.9978379060534014
+    ],
+    "sd_r_range": [
+      0.0012388582059282914,
+      0.6915381305750977
+    ],
+    "mean_W_ranges": {
+      "0.0": [
+        0.06794096868110197,
+        0.9978379060534014
+      ],
+      "0.5": [
+        0.033987360248819855,
+        0.9972184769504375
+      ],
+      "1.0": [
+        0.01643719363959808,
+        0.9965990478474732
+      ],
+      "1.5": [
+        0.0,
+        0.995979618744509
+      ],
+      "2.0": [
+        0.0,
+        0.9953601896415453
+      ]
+    },
+    "bounds_ok": true,
+    "alpha0_recovery_max_abs_diff": 0.0,
+    "alpha0_recovery_ok": true,
+    "monotonicity_max_violation": 0.0,
+    "monotonicity_ok": true,
+    "valid_pair_count_consistent": true,
+    "all_passed": true
+  },
+  "all_passed": true
+}

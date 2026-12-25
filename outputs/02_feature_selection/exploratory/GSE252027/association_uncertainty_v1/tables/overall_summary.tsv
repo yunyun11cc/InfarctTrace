@@ -1,0 +1,45 @@
+metric	value	pct_of_valid	note
+total_upper_pairs	7630371.0		C(p,2) 不含对角线
+valid_upper_pairs	7630371.0	100.0	全样本与至少2次重采样有效
+invalid_upper_pairs	0.0	0.0	因零方差无法计算
+partial_valid_pairs_lt_B	0.0	0.0	至少1次重采样中零方差
+full_sample_zero_var_genes	0.0		全样本零方差基因数
+resample_zero_var_total_events	0.0		跨B次重采样零方差基因总人次
+resample_zero_var_max_in_single	0.0		单次重采样最多零方差基因数
+full_abs_r_ge_0.7	1204379.0	15.784016268671602	原始全样本 |R| >= 0.7
+mean_abs_r_ge_0.7	1153003.0	15.110706936792457	重采样平均 |r| >= 0.7
+full_abs_r_ge_0.8	466759.0	6.117120648524168	原始全样本 |R| >= 0.8
+mean_abs_r_ge_0.8	442418.0	5.798119121599723	重采样平均 |r| >= 0.8
+full_abs_r_ge_0.9	77293.0	1.012965162506515	原始全样本 |R| >= 0.9
+mean_abs_r_ge_0.9	72115.0	0.9451047662033734	重采样平均 |r| >= 0.9
+sd_r_mean	0.1875951711341383		有符号相关系数重采样样本标准差(ddof=1)
+sd_r_sd	0.06856007789194182		有符号相关系数重采样样本标准差(ddof=1)
+sd_r_min	0.0007011550937224292		有符号相关系数重采样样本标准差(ddof=1)
+sd_r_q25	0.14173749841023484		有符号相关系数重采样样本标准差(ddof=1)
+sd_r_median	0.18577422338682725		有符号相关系数重采样样本标准差(ddof=1)
+sd_r_q75	0.22849502189212845		有符号相关系数重采样样本标准差(ddof=1)
+sd_r_p90	0.2725680322586518		有符号相关系数重采样样本标准差(ddof=1)
+sd_r_p95	0.30454709698529225		有符号相关系数重采样样本标准差(ddof=1)
+sd_r_max	0.7030573666704387		有符号相关系数重采样样本标准差(ddof=1)
+high_corr_high_unc_pairs_full07_sd02	32344.0	0.4238850247255343	|R| >= 0.7 且 S_ij >= 0.2（占强相关对 2.69%）
+high_corr_high_unc_pct_within_full07	2.6855333744610292		|R| >= 0.7 中 S_ij >= 0.2 的比例(%)
+high_mean_corr_high_unc_pairs_mar07_sd02	7265.0	0.09521162208233387	mean|r| >= 0.7 且 S_ij >= 0.2（占该组 0.63%）
+high_mean_corr_high_unc_pct_within_mar07	0.6300937638497037		mean|r| >= 0.7 中 S_ij >= 0.2 的比例(%)
+full_ge_0.7_mean_strong_retention_07	0.7956615733087343		|R|>=0.7 对在重采样中 |r|>=0.7 的平均保持频率
+full_ge_0.7_mean_strong_retention_07_same_sign	0.795659879489762		|R|>=0.7 对保持同向且 |r|>=0.7 的平均频率
+full_ge_0.7_mean_sign_flip_rate	0.0009022326028600633		|R|>=0.7 对相对全样本符号翻转的平均频率
+full_ge_0.7_pct_pairs_any_sign_flip	5.805232406078153		|R|>=0.7 对中至少发生1次方向翻转的比例(%)
+full_ge_0.7_mean_minor_sign_rate	0.0009022326028600633		|R|>=0.7 对在重采样间正负少数派比例均值
+full_ge_0.7_median_sd_r	0.09738913046896013		|R|>=0.7 对的重采样标准差中位数
+full_ge_0.8_mean_strong_retention_07	0.9380366527479921		|R|>=0.8 对在重采样中 |r|>=0.7 的平均保持频率
+full_ge_0.8_mean_strong_retention_07_same_sign	0.9380363099586725		|R|>=0.8 对保持同向且 |r|>=0.7 的平均频率
+full_ge_0.8_mean_sign_flip_rate	0.00028912136670101703		|R|>=0.8 对相对全样本符号翻转的平均频率
+full_ge_0.8_pct_pairs_any_sign_flip	2.535355504660864		|R|>=0.8 对中至少发生1次方向翻转的比例(%)
+full_ge_0.8_mean_minor_sign_rate	0.00028912136670101703		|R|>=0.8 对在重采样间正负少数派比例均值
+full_ge_0.8_median_sd_r	0.07088596891762988		|R|>=0.8 对的重采样标准差中位数
+full_ge_0.9_mean_strong_retention_07	0.9938749951483319		|R|>=0.9 对在重采样中 |r|>=0.7 的平均保持频率
+full_ge_0.9_mean_strong_retention_07_same_sign	0.9938748657705098		|R|>=0.9 对保持同向且 |r|>=0.7 的平均频率
+full_ge_0.9_mean_sign_flip_rate	5.485619655078727e-05		|R|>=0.9 对相对全样本符号翻转的平均频率
+full_ge_0.9_pct_pairs_any_sign_flip	0.5446806308462604		|R|>=0.9 对中至少发生1次方向翻转的比例(%)
+full_ge_0.9_mean_minor_sign_rate	5.485619655078727e-05		|R|>=0.9 对在重采样间正负少数派比例均值
+full_ge_0.9_median_sd_r	0.04077545163375598		|R|>=0.9 对的重采样标准差中位数

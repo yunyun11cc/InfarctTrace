@@ -1,0 +1,6 @@
+method	folds_total	folds_with_coselection_ge2	pct_folds_with_coselection_ge2	distinct_modules_mean	distinct_modules_median	distinct_modules_min	distinct_modules_max	max_members_same_module_in_fold_mean	max_members_same_module_in_fold_max	modules_ever_coselected_ge2	pairs_coselected_ge10_folds	pairs_coselected_ge20_folds	strict_4_5_modules_count	top_coselected_pair
+LASSO	200	200	100.0	3.205	3.0	1	6	5.62	8	4	53	26	0	M0002: Fbn2-Ednra (134/200折, r=0.970)
+ElasticNet	200	199	99.5	3.9	4.0	1	8	4.765	8	7	41	19	0	M0002: Fbn2-AI661453 (117/200折, r=0.873)
+RandomForest	200	200	100.0	3.935	4.0	2	6	4.615	7	4	35	12	1	M0002: Zbtb8b-Lgi3 (56/200折, r=0.887)
+SVM_RFE	200	200	100.0	3.215	3.0	1	6	5.665	8	7	53	19	0	M0002: Wfdc18-C7 (95/200折, r=-0.871)
+Graph_EN	200	199	99.5	3.57	4.0	1	8	5.24	8	5	48	25	0	M0002: Fbn2-Ednra (137/200折, r=0.970)

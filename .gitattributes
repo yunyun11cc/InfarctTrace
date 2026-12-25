@@ -3,3 +3,6 @@
 *.soft.txt -text whitespace=cr-at-eol
 # Keep the exact downloaded API response, including its trailing blank lines.
 /papers/GSE163465/preprint_metadata_biorxiv.json -text -whitespace
+
+# Historical snapshots must retain their exact bytes on every platform.
+/archive/outputs/** -text

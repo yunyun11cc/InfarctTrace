@@ -56,3 +56,5 @@ __pycache__/
 
 # Compressed experiment tables and matrices are versioned with the results
 !/outputs/**/*.tsv.gz
+
+!/archive/outputs/**/*.tsv.gz

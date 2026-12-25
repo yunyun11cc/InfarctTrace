@@ -73,6 +73,6 @@ GSE252027 是小鼠心肌梗死后心脏细胞的总 RNA 表达数据。本项�
 | 差异分析 | 19,312 个基因进入 Python 全时段模型。总体时间效应达门槛 11,480 个，另有五个时间点与 D0 的 PyDESeq2 Wald 对比结果 |
 | GO、KEGG、GSEA | 已对五个时间对比分别完成 GO、KEGG 过度富集与 KEGG GSEA |
 
-全时段差异模型读取 **长度缩放后的整数计数矩阵和六组样本分组表**。代码使用 TPM、平均有效长度和估计片段总量生成计数，再由模型进行文库大小归一化。`timecourse_length_scaled_counts.tsv.gz` 保存模型输入，`timecourse_normalized_counts.tsv.gz` 保存拟合后的归一化计数。此前 D7 对 D0 的 Python 教学基线仍保留，文件名以 `D0_D7` 开头。TPM 时间图用于阅读相对表达。 [工程分析方案](../../experiments/01_preprocessing_differential/docs/protocol.md) · [全时段结果解读](../../experiments/01_preprocessing_differential/docs/results.md) · [tximport 文档](https://bioconductor.org/packages/release/bioc/vignettes/tximport/inst/doc/tximport.html)
+全时段差异模型读取 **长度缩放后的整数计数矩阵和六组样本分组表**。代码使用 TPM、平均有效长度和估计片段总量生成计数，再由模型进行文库大小归一化。`timecourse_length_scaled_counts.tsv.gz` 保存模型输入，`timecourse_normalized_counts.tsv.gz` 保存拟合后的归一化计数。此前 D7 对 D0 的 Python 教学基线仍保留，文件名以 `D0_D7` 开头。TPM 时间图用于阅读相对表达。 [工程分析方案](../../archive/experiments/01_preprocessing_differential/docs/protocol.md) · [全时段结果解读](../../archive/experiments/01_preprocessing_differential/docs/results.md) · [tximport 文档](https://bioconductor.org/packages/release/bioc/vignettes/tximport/inst/doc/tximport.html)
 
 筛选时先核对样本和基因 ID，再看各组重复、变化幅度、校正后 P 值以及变化发生的时间。完整时间分析应区分早期升高后回落、持续变化和后期变化。阶段 02 的机器学习输入会在明确筛选目标后选择并处理。 [工程阶段总览](../../experiments/README.md)
