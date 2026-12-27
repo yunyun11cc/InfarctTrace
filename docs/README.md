@@ -4,6 +4,8 @@
 
 ## 日常入口
 
+- [GSE57338 四轮实验结果与图](outputs.md#GSE57338-过程实验)
+
 - [开题文献随记](idea.md#literature-notes) · CSS、DFG、DRFS 与稳定性评价方向，供后续探索
 
 - [研究进度和下一步](../README.md) · [本机数据与缺口](../datasets/README.md) · [开题后逐队列核查清单](dataset-expansion-plan.md#开题后逐队列核查清单)

@@ -6,6 +6,15 @@
 
 正式实验结果见[正式产物目录](../outputs/README.md)，当前尚无正式运行。
 
+## GSE57338 过程实验
+
+每份说明含实验思路、统计口径、主要结果和图。仅作开发回顾，不含逐折数据或复跑程序。
+
+- [V3 · 预筛、共识分组与代表选择](../outputs/02_feature_selection/exploratory/GSE57338/screen_two_stage_v3_20261225_180741/reports/analysis.md)
+- [V5 · 固定排名后逐级缩小候选池](../outputs/02_feature_selection/exploratory/GSE57338/dimension_v5_20261226_004633/reports/analysis.md)
+- [V6 · 不同名单的表达子空间](../outputs/02_feature_selection/exploratory/GSE57338/subspace_v6_20261226_192902/reports/analysis.md)
+- [V7 · 随机名单与判别得分](../outputs/02_feature_selection/exploratory/GSE57338/prediction_v7_20261226_202311/reports/analysis.md)
+
 ## 预实验产物
 
 `archive/outputs/` 按 `archive/experiments/` 的阶段编号和名称组织。产物保存在相应工作流的 `matrices/`、`tables/`、`figures/` 和 `reports/` 中。统计方法和结果解读见各阶段文档；现行课题口径与各归档的适用边界见 [课题统一事实源（SSOT）](research-ssot.md)。
